@@ -377,3 +377,87 @@ seeded from `project-early-warning-agent` with its full history, and Ask ATLAS i
     100 random non-ambiguous labels from the train split, seed 7). The builder read it while fixing
     templates, but the spec asks for a review by hand from the person who designed the stories, so the
     error rate is recorded here once that review is done.
+
+## Ask ATLAS, Phase 2: local model and assessment baseline
+
+81. **The local backend is llama-cpp-python 0.3.38** (latest on PyPI, 23 Nov 2026; source-only, so
+    `uv sync --group local` compiles llama.cpp, a few minutes on 4 CPUs). Assessments use its
+    JSON-schema-constrained chat completion, then ATLAS's validator and thin-history guard unchanged.
+    The evidence cap is 20 events; measured median prompts are 2,317 tokens on Atlas and 2,404–2,460
+    on the scenario splits, so `n_ctx` 8192 leaves ample room.
+82. **Candidates checked against the live Hub and Unsloth docs (4 Dec 2026).** All Apache 2.0,
+    instruction-tuned, with Unsloth GGUF Q4_K_M builds and fine-tuning support:
+
+    | candidate | params | Q4_K_M | context | note |
+    |---|---|---|---|---|
+    | Qwen3.5-2B | 2.27B | 1.28 GB | 262k | non-thinking by default |
+    | Qwen3.5-4B | 4.66B (incl. vision) | 2.74 GB | 262k | thinks by default; the JSON grammar suppresses it |
+    | Gemma 4 E2B | 2.3B effective, 5.1B with embeddings | 3.11 GB | 128k | over the spec's 4B cap counting embeddings |
+
+    Qwen3-4B-Instruct-2507 (Apache 2.0, 2.50 GB) was downloaded as a reserve and not run, since the
+    newer Qwen3.5 family covers the same sizes. Qwen3.5 checkpoints are vision-language models; the
+    GGUF without its `mmproj` file is text-only, which is all ATLAS needs.
+83. **Zero-shot Atlas backtest per candidate** (weekly, 5 Jan–13 Mar, 50 steps, 43 model calls, same
+    `local_assess_system.md`, 4-vCPU Intel Xeon cloud container, 4 threads; reports in
+    `data/baselines/phase2/`):
+
+    | | Qwen3.5-2B | Qwen3.5-4B | Gemma 4 E2B |
+    |---|---|---|---|
+    | recall | 100% (2/2) | 100% (2/2) | 100% (2/2) |
+    | precision | 100% (2/2) | 50% (2/4) | 50% (2/4) |
+    | false alarm rate | 0% (0/3) | 67% (2/3) | 67% (2/3) |
+    | lead time, mean | 7.5 days | 25.0 days | 32.0 days |
+    | citation validity | 100% (21/21) | 100% (73/73) | 53% (95/178) |
+    | failed (unknown) | 0 of 50 | 0 of 50 | 1 of 50 |
+    | median time per call | 21.6 s | 40.4 s | 32.4 s |
+    | median time to first token | 9.9 s | 23.9 s | 5.1 s |
+    | median output speed | 8.8 tok/s | 5.6 tok/s | 8.2 tok/s |
+    | wall time, whole backtest | 17 min | 36 min | 24 min |
+
+    For reference, recorded earlier and not re-run: Claude Sonnet 5.5 on Atlas (#62) had 100% recall,
+    100% precision and 25 days sustained lead time.
+84. **Base model: Qwen3.5-2B** (`unsloth/Qwen3.5-2B-GGUF`, `Qwen3.5-2B-Q4_K_M.gguf`, now in
+    `.env.example`). It was the only candidate with no false alarms on Atlas, it's the fastest, the
+    smallest download, and it meets every §10.5 rule (≤4B, Apache 2.0, 8k+ context, ≥5 tok/s, an epic
+    well inside 90 s). The 4B and Gemma models flagged earlier but cried wolf on two of three on-time
+    epics; a fine-tune can teach a careful model to speak up sooner more easily than it can teach a
+    jumpy one to stay quiet, and the 2B trains faster on a free GPU. Its weakness is the other side:
+    Search was flagged only 4 days before its planned date (Phase 4's target is 7), and recall on the
+    scenario splits is low (#85). One run per candidate on one project shows a direction only.
+85. **Zero-shot baseline with Qwen3.5-2B on the scenario test splits** (one run each; reports in
+    `data/baselines/phase2/`), beside the offline responder (#79):
+
+    | | test, Qwen3.5-2B | test, offline | test_new, Qwen3.5-2B | test_new, offline |
+    |---|---|---|---|---|
+    | recall | 45% (13/29) | 93% (27/29) | 61% (14/23) | 91% (21/23) |
+    | precision | 100% (13/13) | 77% (27/35) | 100% (14/14) | 84% (21/25) |
+    | false alarm rate | 0% (0/21) | 38% (8/21) | 0% (0/9) | 44% (4/9) |
+    | lead time, mean / median | 13.2 / 11 days | 13.1 / 11 days | 11.0 / 11 days | 15.3 / 11 days |
+    | sustained lead time, mean | 9.2 days | 10.2 days | 8.9 days | 13.0 days |
+    | citation validity | 100% (117/117) | 100% | 100% (153/153) | 100% |
+    | label agreement | 70% (215/307) | 73% (225/307) | 62% (122/196) | 70% (137/196) |
+    | first-try validity | 100% (387/387) | – | 99.6% (248/249) | – |
+    | unknown / guard override | 0% / 0% | – | 0.4% / 0% | – |
+    | median time per call | 23.1 s | – | 23.4 s | – |
+    | wall time | 2 h 38 min | – | 1 h 47 min | – |
+
+    The base model is never wrong when it raises a flag and never fabricates a citation, but it
+    stays green too long: agreement is 100% on healthy, noisy and late-scare epics and 20–47% on
+    `quiet_drift`, `owner_overload`, `due_date_churn` and `scope_growth`, the same stories the offline
+    responder struggles with. `vendor_dependency`, which no training data will contain, scores 49%.
+    That's the gap Phase 4 has to close. The offline responder was tuned on Atlas, so it isn't a
+    fair competitor there; on the scenario splits it is.
+86. **Fine-tuning Qwen3.5 uses 16-bit LoRA, not 4-bit QLoRA.** Unsloth's Qwen3.5 guide (checked
+    4 Dec 2026) says QLoRA is not recommended for any Qwen3.5 model because of larger quantization
+    differences, and lists about 5 GB of VRAM for 2B LoRA, with free Colab notebooks for 0.8B/2B/4B. It
+    also needs transformers v5. That changes §11.2's "QLoRA in 4-bit" for this model; rank, alpha and
+    the rest stay. Unsloth still exports the GGUF Q4_K_M the backend serves.
+87. **Speed is measured on a cloud container, not the Space.** HF no longer offers a free CPU Gradio
+    Space, and the person chose a free ZeroGPU Space (half an RTX Pro 6000, 48 GB, Gradio SDK only,
+    per HF's ZeroGPU docs on 4 Dec 2026), which serves PyTorch models through transformers, not
+    llama.cpp. So §10.5's "on the Space CPU" can't be measured as written. The CPU numbers above
+    come from a 4-vCPU container, about twice the old 2-vCPU CPU Basic Space; they're what
+    `pewa assess --llm local` costs on a laptop-class machine. Qwen3.5-2B in bf16 (about 4.5 GB)
+    fits ZeroGPU easily; hosting accounts must be over 30 days old with a verified email.
+88. **Hugging Face downloads need `us.aws.cdn.hf.co`** in a restricted network: the Hub now
+    redirects GGUF downloads there (Xet storage), beyond `huggingface.co` and the `xethub` hosts.
