@@ -1,0 +1,39 @@
+# Backtest 1 (zero-shot Qwen3.5-2B-Q4_K_M): atlas
+
+10 steps every 7 days, Mon 05 Jan to Mon 09 Mar 2026 · model `local:Qwen3.5-2B-Q4_K_M.gguf`
+
+## Metrics
+
+| Metric | Value | How it's computed |
+|---|---|---|
+| Lead time | 7.5 days (min 4, max 11) | Planned date minus first amber/red, for slipped epics that were flagged. |
+| Sustained lead time | 7.5 days (min 4, max 11) | Planned date minus the start of the amber/red streak still running at the last step before it. |
+| Recall | 100% (2/2) | Slipped epics flagged amber/red at some step before their planned date. |
+| Precision | 100% (2/2) | Flagged epics (before their planned date) that actually slipped. |
+| False alarm rate | 0% (0/3) | On-time epics that were flagged anyway. |
+| Citation validity | 100% (21/21) | Cited evidence ids that exist and are linked to the epic as of the step, counting 0 made-up id(s) the validator dropped. |
+| Failed assessments | 0 of 50 | Stored as 'unknown' after a second invalid reply or an API error. |
+| Feedback | 0 useful, 0 noise | TPM verdicts recorded on this backtest's assessments. |
+| Model calls | 43 ($0.00) | Estimated from token counts. |
+
+## Per epic
+
+| Epic | Planned | Delivered | Outcome | First amber/red before due | Sustained from | Verdict |
+|---|---|---|---|---|---|---|
+| ATL-1 Payments API | 20 Feb | 06 Mar | slipped 14 days | 09 Feb | 09 Feb | flagged 11 days early |
+| ATL-2 Search revamp | 06 Mar | 13 Mar | slipped 7 days | 02 Mar | 02 Mar | flagged 4 days early |
+| ATL-3 Onboarding flow | 27 Feb | 26 Feb | on time | – | – | correctly quiet |
+| ATL-4 Notifications service | 13 Feb | 12 Feb | on time | – | – | correctly quiet |
+| ATL-5 Admin reporting | 13 Mar | 11 Mar | on time | – | – | correctly quiet |
+
+## Rating timeline
+
+| Epic | 05 Jan | 12 Jan | 19 Jan | 26 Jan | 02 Feb | 09 Feb | 16 Feb | 23 Feb | 02 Mar | 09 Mar | 
+|---|---|---|---|---|---|---|---|---|---|---|
+| ATL-1 | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟡A | 🔴R | 🟢G | 🟢G | ✅ | 
+| ATL-2 | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟡A | 🟢G | 
+| ATL-3 | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | ✅ | ✅ | 
+| ATL-4 | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | ✅ | ✅ | ✅ | ✅ | 
+| ATL-5 | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 🟢G | 
+
+🟢G green · 🟡A amber · 🔴R red · ✅ completed · ⚪? failed. An epic counts as flagged when it was rated amber or red at a step strictly before its original planned date.

@@ -12,7 +12,7 @@ from rich.table import Table
 from pewa.config import REPO_ROOT, get_settings
 from pewa.db import make_engine, session_scope
 from pewa.labels import Label, label_project
-from pewa.llm import LLM
+from pewa.llm import LLM, timing_summary
 from pewa.scenarios import evaluate as eval_mod
 from pewa.scenarios.check import run_checks
 from pewa.scenarios.generate import (MANIFEST, SPLITS, generate, load_manifest, manifest_entry, parse_seeds,
@@ -79,34 +79,47 @@ def check(
 def backtest(
     split: str = typer.Option("test", help=f"Which split to replay: {', '.join(SPLITS)}."),
     seeds: str | None = typer.Option(None, help="Only these seeds."),
-    dry_run: bool = typer.Option(True, "--dry-run/--no-dry-run", help="Use the offline heuristic responder."),
+    llm_opt: str = typer.Option("dry-run", "--llm", help="dry-run (offline responder) or local (GGUF via llama.cpp). "
+                                                          "Claude runs stay with `pewa backtest`."),
     out: Path = typer.Option(DEFAULT_REPORT_DIR, "--out", help="Directory for the Markdown summary."),
 ) -> None:
     """Backtest every project in a split and pool ATLAS's metrics, plus label agreement."""
     entries = _entries(seeds, split)
-    if not dry_run:
-        err.print("[red]Only the offline responder is available here.[/red] The local model arrives in Phase 2; "
-                  "Claude runs stay with `pewa backtest`.")
+    if llm_opt not in ("dry-run", "local"):
+        err.print("[red]--llm must be dry-run or local here.[/red] This command never calls Claude "
+                  "(scenario runs would cost money); use `pewa backtest` for Claude.")
         raise typer.Exit(1)
     results = []
+    timings: list[dict] = []
+
+    def make_llm(s):
+        llm = LLM(backend=llm_opt, session=s)
+        llm.timings = timings  # pool timings across projects
+        return llm
+
     with tempfile.TemporaryDirectory() as tmp:
         for e in entries:
-            r = eval_mod.run_project(e["project"], lambda s: LLM(dry_run=True, session=s), db_dir=Path(tmp),
-                                     split=e["split"])
+            r = eval_mod.run_project(e["project"], make_llm, db_dir=Path(tmp), split=e["split"])
             results.append(r)
             err.print(f"  {e['project']}: recall {r.evaluation.recall}, precision {r.evaluation.precision}, "
                       f"label agreement {r.agree}/{r.compared}")
     pooled = eval_mod.pooled(results)
-    table = Table(title=f"{split}: {len(results)} projects, offline responder")
+    who = "offline responder" if llm_opt == "dry-run" else LLM(backend="local").label
+    table = Table(title=f"{split}: {len(results)} projects, {who}")
     table.add_column("metric")
     table.add_column("value")
     for k, v in pooled.items():
         if k != "per story":
             table.add_row(k, str(v))
     console.print(table)
-    md = eval_mod.render_markdown(f"Scenario backtest: {split}", "dry-run", {split: results})
+    if timings:
+        console.print(timing_summary(timings))
+    md = eval_mod.render_markdown(f"Scenario backtest: {split}", who, {split: results})
+    if timings:
+        md += f"\n\nTiming: {timing_summary(timings)}.\n"
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"scenarios-{split}-dry-run.md"
+    slug = "dry-run" if llm_opt == "dry-run" else "local"
+    path = out / f"scenarios-{split}-{slug}.md"
     path.write_text(md)
     console.print(f"Report: {path}")
 
