@@ -296,3 +296,84 @@ Judgment calls made where the spec was ambiguous, or small deviations from it.
 67. **Open work lives in GitHub issues** ([#10–#19](https://github.com/gitosaurusrex/project-early-warning-agent/issues)), summarized with a suggested order in
     `NEXT_STEPS.md`.
 
+
+## Ask ATLAS, Phase 1: scenarios and labels
+
+The Ask ATLAS spec is [ASK_ATLAS_SPEC.md](ASK_ATLAS_SPEC.md). This repository (`gitosaurusrex/atlas`) was
+seeded from `project-early-warning-agent` with its full history, and Ask ATLAS is built here.
+
+68. **Scenario projects live beside Atlas in `data/fixtures/scn-NNN/`, and are git-ignored.** That keeps
+    `pewa ingest --fixtures scn-001` working unchanged (the fixture loader reads `PEWA_FIXTURES_DIR`).
+    Only `data/scenarios/manifest.json` is committed; `pewa scenarios check` fails if a project on disk
+    differs from what its seed generates. Each project gets one extra file, `truth.json`, with every
+    epic's story, onset, evidence ids (with timestamps), facts and template values. ATLAS ignores it.
+69. **Splits are fixed seed ranges:** train 1–56, val 57–64, test 65–74, test_new 75–80 (56/8/10/6,
+    80 projects; the spec's "about 60/8/10/6" adds up to 84). Each project's story mix is 4–6
+    *distinct* stories drawn from its seed, with at least one slip and one on-time epic.
+    `vendor_dependency` is drawn only for test_new, where every project has it. Atlas is never a
+    scenario project. Seeds outside 1–80 count as training projects.
+70. **The generator is a new module, not a reuse of `scripts/make_fixtures.py`.** That script must stay
+    byte-identical, so `pewa/scenarios/builder.py` ports its primitives (points-proportional
+    scheduling, PRs linked by title/branch/body, standups, chatter) and adds *handles*: every event
+    gets one when it's written, so stories can tag their evidence before ticket keys and PR numbers
+    exist. Event ids come from ATLAS's own `make_event_id`, so `truth.json` ids match ingest.
+71. **One ticket per 2–3 business days, as in Atlas.** The first version gave epics 5–9 tickets
+    regardless of length, and throughput was so lumpy that `burn_gap` fired at severity 2–3 on
+    healthy epics (the same problem as #25). Ticket counts now scale with the window; part-time
+    helpers take one ticket per 4–6 days. Healthy epics still show some severity-1 `burn_gap`
+    (about a quarter of their steps), which is realistic noise.
+72. **Onsets come after the thin-history threshold, by construction.** A label the guard would
+    override is a bug (§6.3), so `scope_growth` and `due_date_churn` place their first visible risk
+    once the epic has 2+ weeks of history and 3 finished tickets. When that's too close to the due
+    date, `scope_growth` instead grows early by more than 30%, which the `scope_growth` detector
+    rates severity 2. `quiet_drift`'s onset is defined the same way: the first day the pace gap can
+    be judged.
+73. **`owner_overload` uses interrupt tickets with no epic.** The spec says "across epics". Putting
+    the owner on other epics' tickets would plant `owner_overload` signals on those epics and blur
+    their stories, so the owner gets three unparented incident/escalation tickets plus two of the
+    epic's own tickets started early (six in progress, severity 2). The TPM checks in weekly in
+    Slack so the risk stays visible in the evidence after the interrupts start closing.
+74. **`late_scare`'s amber steps are nearly always ambiguous.** Its blocker lasts 4–5 business days,
+    so at most one weekly step falls inside it, and that step is the one just after onset. The story
+    still teaches calm: its other steps are green with the blocker in the evidence. The step around
+    the blocker's resolution is also marked ambiguous.
+75. **Labels are built at the local evidence cap (20), and the cap is a parameter.**
+    `assess.select_evidence` and `build_packet` take `max_evidence` (default 40, so the Claude path is
+    unchanged) and `PEWA_LOCAL_MAX_EVIDENCE` defaults to 20. A label cites only story evidence that is
+    in that step's 20-item packet, and falls back to the evidence of a matching detector signal.
+    Labels pass `assess.validate` and `assess.thin_history_guard` unchanged: all 3,272 labels across
+    the 80 projects do (`pewa scenarios check`).
+76. **Label text only uses what was known at the step.** Every template value has a "known from"
+    time (by default the onset); a template is used only when all its values were known. For example,
+    a step between the product review and the ticket additions doesn't name the added tickets
+    (tested). `predicted_slip_days` is 0 for green and null otherwise, since the true slip is future
+    knowledge. A green step with a severity 2+ signal says the signal is worth watching and why it
+    isn't a risk yet, instead of "progressing steadily".
+77. **Steps are weekly Mondays (end of day UTC)** from each project's first Monday, the same schedule
+    `pewa backtest` uses, so labels line up with backtest steps for label agreement.
+78. **`pewa scenarios backtest` pools metrics across a split**, micro-averaged, by running ATLAS's
+    ordinary backtest per project (one SQLite file each) and adding label agreement, first-try
+    validity, unknown and guard-override rates. It only offers the offline responder until the local
+    model arrives in Phase 2.
+79. **First baseline, offline responder** (one run, weekly steps):
+
+    | | test (10 projects) | test_new (6 projects) |
+    |---|---|---|
+    | recall | 93% (27/29) | 91% (21/23) |
+    | precision | 77% (27/35) | 84% (21/25) |
+    | false alarm rate | 38% (8/21) | 44% (4/9) |
+    | lead time, mean / median | 13.1 / 11 days | 15.3 / 11 days |
+    | sustained lead time, mean | 10.2 days | 13.0 days |
+    | citation validity | 100% | 100% |
+    | label agreement | 73% (225/307) | 70% (137/196) |
+
+    Its false alarms are mostly `late_scare` epics (amber during a real blocker that cleared), which
+    is the trap that story sets. Label agreement is high on healthy, noisy and late-scare epics
+    (98–100%) and low on `due_date_churn`, `owner_overload` and `quiet_drift` (20–30%), which have
+    few strong detector signals before they turn red. That's the gap a model should close. These are
+    synthetic projects from a simulator whose stories were designed by hand; real-project validation
+    is still open (#10).
+80. **The 100-label review sheet is `data/scenarios/label_review.md`** (`pewa scenarios review-sample`,
+    100 random non-ambiguous labels from the train split, seed 7). The builder read it while fixing
+    templates, but the spec asks for a review by hand from the person who designed the stories, so the
+    error rate is recorded here once that review is done.

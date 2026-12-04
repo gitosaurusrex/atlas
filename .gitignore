@@ -6,3 +6,6 @@ __pycache__/
 *.db
 *.db-journal
 backtest_reports/
+
+# Generated scenario projects (regenerate with `pewa scenarios make`)
+data/fixtures/scn-*/

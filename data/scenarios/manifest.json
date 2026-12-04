@@ -1,0 +1,978 @@
+{
+ "about": "Scenario projects for Ask ATLAS. Projects regenerate from these seeds with `pewa scenarios make --seeds ...`; only this manifest is committed.",
+ "splits": {
+  "train": "1-56",
+  "val": "57-64",
+  "test": "65-74",
+  "test_new": "75-80"
+ },
+ "held_out_story": "vendor_dependency",
+ "projects": [
+  {
+   "seed": 1,
+   "project": "scn-001",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "due_date_churn",
+    "scope_growth",
+    "healthy",
+    "owner_overload",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 2,
+   "project": "scn-002",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "blocked_review",
+    "owner_overload",
+    "noisy_healthy",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 3,
+   "project": "scn-003",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "healthy",
+    "scope_growth",
+    "late_scare",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 4,
+   "project": "scn-004",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "blocked_review",
+    "late_scare",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 5,
+   "project": "scn-005",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "late_scare",
+    "scope_growth",
+    "quiet_drift",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 6,
+   "project": "scn-006",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "due_date_churn",
+    "late_scare",
+    "owner_overload",
+    "healthy",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 7,
+   "project": "scn-007",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "late_scare",
+    "owner_overload",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 8,
+   "project": "scn-008",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "noisy_healthy",
+    "due_date_churn",
+    "quiet_drift",
+    "owner_overload",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 9,
+   "project": "scn-009",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "owner_overload",
+    "blocked_review",
+    "late_scare",
+    "healthy",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 10,
+   "project": "scn-010",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "healthy",
+    "due_date_churn",
+    "scope_growth",
+    "noisy_healthy",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 11,
+   "project": "scn-011",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "noisy_healthy",
+    "blocked_review",
+    "quiet_drift",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 12,
+   "project": "scn-012",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "blocked_review",
+    "late_scare",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 13,
+   "project": "scn-013",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "scope_growth",
+    "noisy_healthy",
+    "blocked_review",
+    "quiet_drift",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 14,
+   "project": "scn-014",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "healthy",
+    "owner_overload",
+    "due_date_churn",
+    "scope_growth",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 15,
+   "project": "scn-015",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "due_date_churn",
+    "scope_growth",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 16,
+   "project": "scn-016",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "owner_overload",
+    "quiet_drift",
+    "scope_growth",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 17,
+   "project": "scn-017",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "healthy",
+    "quiet_drift",
+    "due_date_churn",
+    "noisy_healthy",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 18,
+   "project": "scn-018",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "blocked_review",
+    "late_scare",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 19,
+   "project": "scn-019",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "late_scare",
+    "blocked_review",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 20,
+   "project": "scn-020",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "owner_overload",
+    "quiet_drift",
+    "scope_growth",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 21,
+   "project": "scn-021",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "late_scare",
+    "blocked_review",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 22,
+   "project": "scn-022",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "quiet_drift",
+    "due_date_churn",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 23,
+   "project": "scn-023",
+   "split": "train",
+   "stories": [
+    "scope_growth",
+    "quiet_drift",
+    "blocked_review",
+    "due_date_churn",
+    "owner_overload",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 24,
+   "project": "scn-024",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "healthy",
+    "late_scare",
+    "blocked_review",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 25,
+   "project": "scn-025",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "due_date_churn",
+    "blocked_review",
+    "noisy_healthy",
+    "late_scare",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 26,
+   "project": "scn-026",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "noisy_healthy",
+    "late_scare",
+    "owner_overload",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 27,
+   "project": "scn-027",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "noisy_healthy",
+    "quiet_drift",
+    "blocked_review",
+    "healthy",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 28,
+   "project": "scn-028",
+   "split": "train",
+   "stories": [
+    "scope_growth",
+    "late_scare",
+    "due_date_churn",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 29,
+   "project": "scn-029",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "blocked_review",
+    "noisy_healthy",
+    "owner_overload",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 30,
+   "project": "scn-030",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "late_scare",
+    "healthy",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 31,
+   "project": "scn-031",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "scope_growth",
+    "quiet_drift",
+    "owner_overload",
+    "late_scare",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 32,
+   "project": "scn-032",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "scope_growth",
+    "owner_overload",
+    "quiet_drift",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 33,
+   "project": "scn-033",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "due_date_churn",
+    "quiet_drift",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 34,
+   "project": "scn-034",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "healthy",
+    "late_scare",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 35,
+   "project": "scn-035",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "due_date_churn",
+    "owner_overload",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 36,
+   "project": "scn-036",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "noisy_healthy",
+    "late_scare",
+    "owner_overload",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 37,
+   "project": "scn-037",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "scope_growth",
+    "quiet_drift",
+    "healthy",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 38,
+   "project": "scn-038",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "quiet_drift",
+    "noisy_healthy",
+    "late_scare",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 39,
+   "project": "scn-039",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "noisy_healthy",
+    "healthy",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 40,
+   "project": "scn-040",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "scope_growth",
+    "quiet_drift",
+    "noisy_healthy",
+    "blocked_review",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 41,
+   "project": "scn-041",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "healthy",
+    "due_date_churn",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 42,
+   "project": "scn-042",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "due_date_churn",
+    "owner_overload",
+    "quiet_drift",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 43,
+   "project": "scn-043",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "blocked_review",
+    "noisy_healthy",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 44,
+   "project": "scn-044",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "owner_overload",
+    "scope_growth",
+    "blocked_review",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 45,
+   "project": "scn-045",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "owner_overload",
+    "quiet_drift",
+    "healthy",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 46,
+   "project": "scn-046",
+   "split": "train",
+   "stories": [
+    "blocked_review",
+    "scope_growth",
+    "quiet_drift",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 47,
+   "project": "scn-047",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "noisy_healthy",
+    "scope_growth",
+    "blocked_review",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 48,
+   "project": "scn-048",
+   "split": "train",
+   "stories": [
+    "healthy",
+    "scope_growth",
+    "blocked_review",
+    "owner_overload",
+    "late_scare",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 49,
+   "project": "scn-049",
+   "split": "train",
+   "stories": [
+    "scope_growth",
+    "noisy_healthy",
+    "due_date_churn",
+    "healthy",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 50,
+   "project": "scn-050",
+   "split": "train",
+   "stories": [
+    "due_date_churn",
+    "late_scare",
+    "blocked_review",
+    "healthy",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 51,
+   "project": "scn-051",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "quiet_drift",
+    "noisy_healthy",
+    "due_date_churn",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 52,
+   "project": "scn-052",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "blocked_review",
+    "due_date_churn",
+    "late_scare",
+    "quiet_drift",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 53,
+   "project": "scn-053",
+   "split": "train",
+   "stories": [
+    "late_scare",
+    "quiet_drift",
+    "healthy",
+    "scope_growth",
+    "blocked_review",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 54,
+   "project": "scn-054",
+   "split": "train",
+   "stories": [
+    "quiet_drift",
+    "due_date_churn",
+    "blocked_review",
+    "late_scare",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 55,
+   "project": "scn-055",
+   "split": "train",
+   "stories": [
+    "owner_overload",
+    "quiet_drift",
+    "blocked_review",
+    "due_date_churn",
+    "healthy",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 56,
+   "project": "scn-056",
+   "split": "train",
+   "stories": [
+    "noisy_healthy",
+    "healthy",
+    "blocked_review",
+    "owner_overload",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 57,
+   "project": "scn-057",
+   "split": "val",
+   "stories": [
+    "owner_overload",
+    "late_scare",
+    "healthy",
+    "scope_growth",
+    "blocked_review",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 58,
+   "project": "scn-058",
+   "split": "val",
+   "stories": [
+    "due_date_churn",
+    "owner_overload",
+    "scope_growth",
+    "healthy",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 59,
+   "project": "scn-059",
+   "split": "val",
+   "stories": [
+    "blocked_review",
+    "owner_overload",
+    "quiet_drift",
+    "late_scare",
+    "due_date_churn",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 60,
+   "project": "scn-060",
+   "split": "val",
+   "stories": [
+    "owner_overload",
+    "scope_growth",
+    "quiet_drift",
+    "healthy",
+    "late_scare",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 61,
+   "project": "scn-061",
+   "split": "val",
+   "stories": [
+    "quiet_drift",
+    "due_date_churn",
+    "healthy",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 62,
+   "project": "scn-062",
+   "split": "val",
+   "stories": [
+    "healthy",
+    "due_date_churn",
+    "scope_growth",
+    "late_scare",
+    "blocked_review",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 63,
+   "project": "scn-063",
+   "split": "val",
+   "stories": [
+    "scope_growth",
+    "owner_overload",
+    "late_scare",
+    "healthy",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 64,
+   "project": "scn-064",
+   "split": "val",
+   "stories": [
+    "owner_overload",
+    "due_date_churn",
+    "noisy_healthy",
+    "healthy",
+    "quiet_drift",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 65,
+   "project": "scn-065",
+   "split": "test",
+   "stories": [
+    "scope_growth",
+    "quiet_drift",
+    "late_scare",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 66,
+   "project": "scn-066",
+   "split": "test",
+   "stories": [
+    "healthy",
+    "late_scare",
+    "blocked_review",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 67,
+   "project": "scn-067",
+   "split": "test",
+   "stories": [
+    "healthy",
+    "noisy_healthy",
+    "scope_growth",
+    "blocked_review",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 68,
+   "project": "scn-068",
+   "split": "test",
+   "stories": [
+    "healthy",
+    "blocked_review",
+    "noisy_healthy",
+    "due_date_churn",
+    "scope_growth"
+   ]
+  },
+  {
+   "seed": 69,
+   "project": "scn-069",
+   "split": "test",
+   "stories": [
+    "owner_overload",
+    "scope_growth",
+    "healthy",
+    "quiet_drift",
+    "late_scare",
+    "due_date_churn"
+   ]
+  },
+  {
+   "seed": 70,
+   "project": "scn-070",
+   "split": "test",
+   "stories": [
+    "scope_growth",
+    "late_scare",
+    "due_date_churn",
+    "quiet_drift"
+   ]
+  },
+  {
+   "seed": 71,
+   "project": "scn-071",
+   "split": "test",
+   "stories": [
+    "owner_overload",
+    "scope_growth",
+    "late_scare",
+    "noisy_healthy",
+    "blocked_review",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 72,
+   "project": "scn-072",
+   "split": "test",
+   "stories": [
+    "quiet_drift",
+    "scope_growth",
+    "due_date_churn",
+    "blocked_review",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 73,
+   "project": "scn-073",
+   "split": "test",
+   "stories": [
+    "late_scare",
+    "due_date_churn",
+    "blocked_review",
+    "scope_growth",
+    "quiet_drift",
+    "noisy_healthy"
+   ]
+  },
+  {
+   "seed": 74,
+   "project": "scn-074",
+   "split": "test",
+   "stories": [
+    "due_date_churn",
+    "noisy_healthy",
+    "healthy",
+    "owner_overload",
+    "late_scare"
+   ]
+  },
+  {
+   "seed": 75,
+   "project": "scn-075",
+   "split": "test_new",
+   "stories": [
+    "vendor_dependency",
+    "due_date_churn",
+    "noisy_healthy",
+    "blocked_review",
+    "scope_growth",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 76,
+   "project": "scn-076",
+   "split": "test_new",
+   "stories": [
+    "vendor_dependency",
+    "due_date_churn",
+    "late_scare",
+    "owner_overload",
+    "healthy"
+   ]
+  },
+  {
+   "seed": 77,
+   "project": "scn-077",
+   "split": "test_new",
+   "stories": [
+    "vendor_dependency",
+    "blocked_review",
+    "quiet_drift",
+    "healthy",
+    "owner_overload"
+   ]
+  },
+  {
+   "seed": 78,
+   "project": "scn-078",
+   "split": "test_new",
+   "stories": [
+    "scope_growth",
+    "late_scare",
+    "vendor_dependency",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 79,
+   "project": "scn-079",
+   "split": "test_new",
+   "stories": [
+    "healthy",
+    "vendor_dependency",
+    "owner_overload",
+    "noisy_healthy",
+    "late_scare",
+    "blocked_review"
+   ]
+  },
+  {
+   "seed": 80,
+   "project": "scn-080",
+   "split": "test_new",
+   "stories": [
+    "blocked_review",
+    "due_date_churn",
+    "noisy_healthy",
+    "scope_growth",
+    "vendor_dependency",
+    "quiet_drift"
+   ]
+  }
+ ]
+}
