@@ -237,8 +237,9 @@ def build_packet(state: ProjectState, epic: EpicState, signals: list[Signal],
 _env = Environment(loader=FileSystemLoader(PROMPTS), undefined=StrictUndefined, keep_trailing_newline=True)
 
 
-def render_prompt(packet: EpicPacket) -> tuple[str, str]:
-    system = (PROMPTS / "assess_system.md").read_text()
+def render_prompt(packet: EpicPacket, local: bool = False) -> tuple[str, str]:
+    """System and user prompt. `local` picks the shorter system prompt written for the small local model."""
+    system = (PROMPTS / ("local_assess_system.md" if local else "assess_system.md")).read_text()
     cfg = get_settings()
     user = _env.get_template("assess_user.md.j2").render(
         as_of=f"{packet.as_of:%Y-%m-%d %H:%M} UTC",
@@ -376,8 +377,9 @@ def assess_epic(llm: LLM, state: ProjectState, epic: EpicState, signals: list[Si
         return base.model_copy(update={"rating": "green", "confidence": 1.0, "rationale": f"Completed on {when}.",
                                        "skipped": "done"})
 
-    packet = build_packet(state, epic, signals)
-    system, user = render_prompt(packet)
+    cfg = cfg or get_settings()
+    packet = build_packet(state, epic, signals, cfg.pewa_local_max_evidence if llm.local else MAX_EVIDENCE)
+    system, user = render_prompt(packet, local=llm.local)
     messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
     error = None
     for attempt in (1, 2):
@@ -402,7 +404,7 @@ def assess_epic(llm: LLM, state: ProjectState, epic: EpicState, signals: list[Si
         by_id = {e.id: e for e in packet.evidence}
         cited = list(dict.fromkeys(i for r in output.key_risks for i in r.evidence_ids))
         update: dict[str, Any] = {**output.model_dump(), "key_risks": output.key_risks}
-        if guard := thin_history_guard(packet, output, cfg or get_settings()):
+        if guard := thin_history_guard(packet, output, cfg):
             # Keep the model's reasoning and risks visible as things to watch; only the rating changes.
             update.update(rating="green", guard=guard,
                           rationale=f"{output.rationale} (Kept green: {guard}.)",

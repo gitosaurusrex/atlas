@@ -1,6 +1,7 @@
-"""Thin Anthropic client wrapper: retries, call logging, refusal handling and a dry-run mode.
+"""Thin model wrapper: retries, call logging, refusal handling and three backends.
 
-Dry-run mode never touches the network. It returns, in order: queued `scripted` responses
+Backends: `anthropic` (Claude, the default), `local` (a GGUF model through llama.cpp, see
+`pewa.local_llm`) and `dry-run`. Dry-run mode never touches the network. It returns, in order: queued `scripted` responses
 (used by tests to feed malformed output), else the caller's `canned` response builder.
 """
 
@@ -32,6 +33,9 @@ PRICING: dict[str, tuple[float, float]] = {
 FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 DRY_RUN_MODEL = "dry-run"
+BACKENDS = ("anthropic", "local", "dry-run")
+# Local generation limit: assessments need a few hundred tokens, and the prompt shares the context.
+LOCAL_MAX_TOKENS = 1024
 
 Message = dict[str, Any]
 
@@ -60,20 +64,48 @@ class LLM:
         model: str | None = None,
         *,
         dry_run: bool = False,
+        backend: str | None = None,
         session: Session | None = None,
         scripted: Iterable[str] = (),
         max_retries: int = 4,
+        local_model: Any = None,
     ):
-        self.model = model or get_settings().pewa_model
-        self.dry_run = dry_run
+        settings = get_settings()
+        self.backend = "dry-run" if dry_run else (backend or settings.pewa_llm)
+        if self.backend not in BACKENDS:
+            raise ValueError(f"unknown backend {self.backend!r}; expected one of {', '.join(BACKENDS)}")
+        self.model = model or settings.pewa_model
+        self.dry_run = self.backend == "dry-run"
         self.session = session
         self.scripted = deque(scripted)
         self.max_retries = max_retries
         self._client: Any = None
+        self._local = local_model
+        self.timings: list[dict[str, Any]] = []  # local backend: one entry per call
+
+    @property
+    def local(self) -> bool:
+        return self.backend == "local"
+
+    @property
+    def local_model(self) -> Any:
+        if self._local is None:
+            from pewa.local_llm import shared_model
+
+            cfg = get_settings()
+            if not (cfg.pewa_local_model_repo and cfg.pewa_local_model_file):
+                raise LLMError("the local backend needs PEWA_LOCAL_MODEL_REPO and PEWA_LOCAL_MODEL_FILE")
+            self._local = shared_model(cfg)
+        return self._local
 
     @property
     def label(self) -> str:
-        return DRY_RUN_MODEL if self.dry_run else self.model
+        if self.dry_run:
+            return DRY_RUN_MODEL
+        if self.local:
+            cfg = get_settings()
+            return f"local:{cfg.pewa_local_model_file or 'unset'}"[:64]
+        return self.model
 
     def complete(
         self,
@@ -99,6 +131,9 @@ class LLM:
         try:
             if self.dry_run:
                 text = self._canned(canned)
+            elif self.local:
+                text, record.input_tokens, record.output_tokens = self._call_local(system, messages, max_tokens,
+                                                                                   output_schema)
             else:
                 text, record.input_tokens, record.output_tokens = self._call_api(system, messages, max_tokens,
                                                                                  output_schema)
@@ -121,6 +156,21 @@ class LLM:
         if canned is None:
             raise LLMError("dry-run: no canned response for this call")
         return canned()
+
+    def _call_local(self, system: str, messages: list[Message], max_tokens: int,
+                    output_schema: dict[str, Any] | None) -> tuple[str, int, int]:
+        # Assessments decode greedily (temperature 0); free text such as chat answers uses 0.2.
+        try:
+            text, timing = self.local_model.chat(system, messages, max_tokens=min(max_tokens, LOCAL_MAX_TOKENS),
+                                                 temperature=0.0 if output_schema is not None else 0.2,
+                                                 schema=output_schema)
+        except LLMError:
+            raise
+        except Exception as exc:  # llama.cpp raises ValueError for prompts over the context, among others
+            raise LLMError(f"local model failed: {exc}") from exc
+        self.timings.append(timing.as_dict())
+        log.info("local timing: %s", timing.as_dict())
+        return text, timing.prompt_tokens, timing.output_tokens
 
     def _call_api(self, system: str, messages: list[Message], max_tokens: int,
                   output_schema: dict[str, Any] | None = None) -> tuple[str, int, int]:
@@ -156,3 +206,18 @@ class LLM:
         if response.stop_reason == "max_tokens":
             log.warning("llm response hit max_tokens=%d; output may be truncated", max_tokens)
         return text, response.usage.input_tokens, response.usage.output_tokens
+
+
+def timing_summary(timings: list[dict[str, Any]]) -> str:
+    """One line of medians over local-backend calls, for CLI output and reports."""
+    if not timings:
+        return "no local calls"
+
+    def med(key: str) -> float:
+        values = sorted(t[key] for t in timings)
+        mid = len(values) // 2
+        return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+    return (f"{len(timings)} local calls, medians: prompt {med('prompt_tokens'):.0f} tokens, "
+            f"output {med('output_tokens'):.0f} tokens, first token {med('ttft_ms') / 1000:.1f} s, "
+            f"{med('tokens_per_s'):.1f} tokens/s, total {med('total_ms') / 1000:.1f} s per call")
