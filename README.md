@@ -1,6 +1,6 @@
 # ATLAS: Project Early-Warning Agent
 
-[![CI](https://github.com/gitosaurusrex/project-early-warning-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/gitosaurusrex/project-early-warning-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/gitosaurusrex/atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/gitosaurusrex/atlas/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-mvp--atlas--demo.onrender.com-2650d4)](https://mvp-atlas-demo.onrender.com/)
 
 Watches a project's Jira, GitHub and Slack activity, flags epics at risk of slipping with
@@ -300,6 +300,46 @@ Anywhere else, the same two commands work. Setting `PEWA_DASHBOARD_PASSWORD` tur
 password prompt (HTTP Basic auth; serve it over HTTPS). `pewa serve` refuses to listen beyond
 localhost without one, unless you pass `--no-auth` because a proxy in front handles sign-in.
 `/healthz` stays public for health checks and only reports `{"ok": true}`.
+
+## Ask ATLAS (in progress)
+
+Ask ATLAS adds a chatbot over project history and a small fine-tuned open model that does ATLAS's
+risk assessment, built and hosted at no cost. The design is [ASK_ATLAS_SPEC.md](ASK_ATLAS_SPEC.md);
+judgment calls are in [DECISIONS.md](DECISIONS.md) from #68 on.
+
+| Phase | Scope | State |
+|---|---|---|
+| 1 | Scenario generator, ground-truth labels, splits | ✅ built (label hand review pending) |
+| 2 | Local model (llama.cpp) and assessment baseline | ⏳ next |
+| 3 | Chat with the base model | ○ |
+| 4 | Fine-tuning with Unsloth | ○ |
+| 5 | Hugging Face Space | ○ |
+
+### Scenario projects
+
+Atlas alone gives about 50 assessment examples, too few to train on. The scenario generator builds
+synthetic projects from a library of nine planted stories (a review stuck with another team, scope
+growth, repeated date moves, an overloaded owner, a vendor dependency, a quiet drift, plus three
+that ship on time: healthy, noisy-but-fine and a late scare). Each project has 4–6 epics over
+8–12 weeks with invented people, companies and `.example` URLs, in ATLAS's fixture format, plus a
+`truth.json` with each story's onset, evidence ids and facts.
+
+```bash
+uv run pewa scenarios make --seeds 1-80        # writes data/fixtures/scn-001 ... scn-080 (git-ignored)
+uv run pewa scenarios check                    # determinism, evidence, outcomes, labels, split rules
+uv run pewa labels --project scn-001           # ground-truth rating per epic per weekly step
+uv run pewa ingest --fixtures scn-001          # any scenario project works like Atlas
+uv run pewa scenarios backtest --split test    # offline-responder baseline pooled across a split
+uv run pewa scenarios review-sample            # 100 random labels for review by hand
+```
+
+Projects regenerate from `data/scenarios/manifest.json`, which also fixes the splits: train (56),
+val (8), test (10) and test_new (6). `vendor_dependency` appears only in test_new, to check whether a
+model generalizes beyond the stories it was trained on; Atlas is never used for training.
+
+Labels come from the simulator, never from a model: green before a story's onset, amber from it, red
+within 10 business days of the due date or once the date has moved. The steps either side of the
+onset are marked ambiguous. Every label passes ATLAS's own validator and thin-history guard.
 
 ## Development
 

@@ -172,15 +172,16 @@ def describe(event: Event, state: ProjectState) -> str:
     return f"#{channel} {who}{reply}: \"{_short(p.get('text'))}\""
 
 
-def select_evidence(state: ProjectState, epic: EpicState, signals: list[Signal]) -> list[Event]:
-    """Up to MAX_EVIDENCE events: signal evidence first, then recent Slack, then recent activity."""
+def select_evidence(state: ProjectState, epic: EpicState, signals: list[Signal],
+                    max_evidence: int = MAX_EVIDENCE) -> list[Event]:
+    """Up to `max_evidence` events: signal evidence first, then recent Slack, then recent activity."""
     by_id = {e.id: e for e in state.events}
     epic_events = state.epic_events(epic.key)
     chosen: dict[str, Event] = {}
 
-    def take(events: list[Event], cap: int = MAX_EVIDENCE) -> None:
+    def take(events: list[Event], cap: int = max_evidence) -> None:
         for event in events:
-            if len(chosen) >= MAX_EVIDENCE or cap <= 0:
+            if len(chosen) >= max_evidence or cap <= 0:
                 return
             if event.id and event.id not in chosen:
                 chosen[event.id] = event
@@ -193,7 +194,8 @@ def select_evidence(state: ProjectState, epic: EpicState, signals: list[Signal])
     return sorted(chosen.values(), key=lambda e: (e.occurred_at, e.id or ""))
 
 
-def build_packet(state: ProjectState, epic: EpicState, signals: list[Signal]) -> EpicPacket:
+def build_packet(state: ProjectState, epic: EpicState, signals: list[Signal],
+                 max_evidence: int = MAX_EVIDENCE) -> EpicPacket:
     children = state.epic_children(epic.key)
     keys = {epic.key, *epic.children}
     by_entity: dict[str, list[Event]] = {}
@@ -226,7 +228,7 @@ def build_packet(state: ProjectState, epic: EpicState, signals: list[Signal]) ->
         evidence=[
             EvidenceItem(id=e.id, when=f"{e.occurred_at:%Y-%m-%d %H:%M}", source=e.source, kind=e.kind,
                          summary=describe(e, state), url=e.url)
-            for e in select_evidence(state, epic, signals)
+            for e in select_evidence(state, epic, signals, max_evidence)
             if e.id
         ],
     )
