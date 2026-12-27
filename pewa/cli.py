@@ -25,7 +25,7 @@ from pewa.connectors.live import make_connector
 from pewa.db import make_engine, session_scope
 from pewa.ingest import ingest as run_ingest
 from pewa.ingest import derive_outcomes, save_outcomes
-from pewa.llm import LLM, LLMAuthError
+from pewa.llm import LLM, LLMAuthError, LLMError, timing_summary
 from pewa.models import Outcome
 from pewa.scenarios import cli as scenarios_cli
 from pewa.schemas import SOURCES
@@ -201,6 +201,29 @@ def _resolve_dry_run(dry_run: bool) -> bool:
     return dry_run
 
 
+def _resolve_backend(llm: "LLMOption | None", dry_run: bool) -> str:
+    """`--dry-run` wins; otherwise `--llm`, else PEWA_LLM. Claude without a key falls back to dry-run."""
+    if dry_run:
+        return "dry-run"
+    backend = llm.value if llm else get_settings().pewa_llm
+    if backend == "anthropic" and _resolve_dry_run(False):
+        return "dry-run"
+    settings = get_settings()
+    if backend == "local" and not (settings.pewa_local_model_repo and settings.pewa_local_model_file):
+        err.print("[red]The local backend needs PEWA_LOCAL_MODEL_REPO and PEWA_LOCAL_MODEL_FILE[/red] "
+                  "(a GGUF file on the Hugging Face Hub).")
+        raise typer.Exit(1)
+    return backend
+
+
+class LLMOption(StrEnum):
+    anthropic = "anthropic"
+    local = "local"
+    dry_run = "dry-run"
+
+
+LLM_HELP = "Backend: anthropic (Claude), local (GGUF via llama.cpp) or dry-run. Defaults to PEWA_LLM."
+
 RATING_STYLE = {"green": "green", "amber": "yellow", "red": "red", "unknown": "magenta"}
 
 
@@ -209,20 +232,24 @@ def assess(
     as_of: str | None = typer.Option(None, "--as-of", help="Date (end of that day, UTC) or ISO datetime. Default: now."),
     project: str | None = typer.Option(None, help="Project name (defaults to PEWA_PROJECT)."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Don't call the model; use the offline heuristic responder."),
+    llm_opt: LLMOption | None = typer.Option(None, "--llm", help=LLM_HELP),
     label: str | None = typer.Option(None, help="Free-text label stored on the run (e.g. a prompt version)."),
 ) -> None:
     """Run signals and the LLM risk assessment for every epic, store the run and print it."""
     settings = get_settings()
     project = project or settings.pewa_project
     when = snapshot_mod.parse_as_of(as_of) if as_of else datetime.now(UTC)
-    dry_run = _resolve_dry_run(dry_run)
+    backend = _resolve_backend(llm_opt, dry_run)
 
     try:
         with session_scope(make_engine(settings.pewa_db_path)) as session:
-            llm = LLM(settings.pewa_model, dry_run=dry_run, session=session)
+            llm = LLM(settings.pewa_model, backend=backend, session=session)
             result = assess_mod.run(session, project, when, llm, label=label)
-    except LLMAuthError as exc:
-        err.print(f"[red]{exc}[/red]\nCheck PEWA_ANTHROPIC_API_KEY / ANTHROPIC_API_KEY, or run with --dry-run.")
+    except LLMError as exc:
+        if isinstance(exc, LLMAuthError):
+            err.print(f"[red]{exc}[/red]\nCheck PEWA_ANTHROPIC_API_KEY / ANTHROPIC_API_KEY, or run with --dry-run.")
+        else:
+            err.print(f"[red]{exc}[/red]")
         raise typer.Exit(1) from exc
 
     if not result.assessments:
@@ -323,6 +350,7 @@ def backtest(
     model: str | None = typer.Option(None, help="Model to assess with (defaults to PEWA_MODEL)."),
     label: str | None = typer.Option(None, help="Free-text label, e.g. the prompt version being compared."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Don't call the model; use the offline heuristic responder."),
+    llm_opt: LLMOption | None = typer.Option(None, "--llm", help=LLM_HELP),
     out: Path = typer.Option(DEFAULT_REPORT_DIR, "--out", help="Directory for the Markdown and HTML reports."),
 ) -> None:
     """Replay the project week by week, score the ratings against outcomes, and write a report."""
@@ -332,7 +360,7 @@ def backtest(
         step_days = backtest_mod.parse_step(step)
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="--step") from exc
-    dry_run = _resolve_dry_run(dry_run)
+    backend = _resolve_backend(llm_opt, dry_run)
 
     with session_scope(make_engine(settings.pewa_db_path)) as session:
         span = backtest_mod.event_range(session, project)
@@ -345,7 +373,7 @@ def backtest(
             dates = backtest_mod.step_dates(first, last, step_days)
         except ValueError as exc:
             raise typer.BadParameter(str(exc), param_hint="--to") from exc
-        llm = LLM(model or settings.pewa_model, dry_run=dry_run, session=session)
+        llm = LLM(model or settings.pewa_model, backend=backend, session=session)
         err.print(f"Replaying {project} at {len(dates)} steps from {first} to {dates[-1]} with {llm.label}...")
 
         def progress(day: date, result: assess_mod.RunResult) -> None:
@@ -361,6 +389,8 @@ def backtest(
         ev = backtest_mod.evaluate(session, bt)
 
     _print_metrics(ev)
+    if llm.timings:
+        console.print(timing_summary(llm.timings))
     paths = backtest_mod.write_reports(out, f"backtest-{ev.backtest_id}", backtest_mod.render(ev, "md"),
                                        backtest_mod.render(ev, "html"))
     console.print("Reports: " + ", ".join(str(p) for p in paths))

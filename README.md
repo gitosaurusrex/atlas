@@ -310,7 +310,7 @@ judgment calls are in [DECISIONS.md](DECISIONS.md) from #68 on.
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Scenario generator, ground-truth labels, splits | ✅ built (label hand review pending) |
-| 2 | Local model (llama.cpp) and assessment baseline | ⏳ next |
+| 2 | Local model (llama.cpp) and assessment baseline | ✅ built (Qwen3.5-2B, zero-shot baseline) |
 | 3 | Chat with the base model | ○ |
 | 4 | Fine-tuning with Unsloth | ○ |
 | 5 | Hugging Face Space | ○ |
@@ -340,6 +340,23 @@ model generalizes beyond the stories it was trained on; Atlas is never used for 
 Labels come from the simulator, never from a model: green before a story's onset, amber from it, red
 within 10 business days of the due date or once the date has moved. The steps either side of the
 onset are marked ambiguous. Every label passes ATLAS's own validator and thin-history guard.
+
+### Local model
+
+`--llm local` runs a small open model on your own CPU through llama.cpp, in place of Claude, with the
+same validation and thin-history guard. Claude stays the default. The base model is Qwen3.5-2B
+(Apache 2.0, a 1.3 GB GGUF, downloaded from the Hugging Face Hub on first use); DECISIONS #81–88
+record how it was chosen and its zero-shot numbers.
+
+```bash
+uv sync --group local                          # compiles llama-cpp-python (a few minutes)
+export PEWA_LOCAL_MODEL_REPO=unsloth/Qwen3.5-2B-GGUF PEWA_LOCAL_MODEL_FILE=Qwen3.5-2B-Q4_K_M.gguf
+uv run pewa assess --llm local --as-of 2026-02-13
+uv run pewa backtest --llm local               # Atlas, about 17 minutes on 4 CPUs
+uv run pewa scenarios backtest --split test --llm local   # about 2.5 hours on 4 CPUs
+```
+
+On 4 CPUs an epic takes about 22 seconds (a 2,300-token prompt, then about 9 tokens per second).
 
 ## Development
 

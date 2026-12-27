@@ -1,8 +1,9 @@
 """Settings loaded from environment variables and an optional .env file."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -20,8 +21,16 @@ class Settings(BaseSettings):
     pewa_anthropic_api_key: SecretStr | None = None
     pewa_model: str = "claude-sonnet-5-5"
 
+    # Which backend answers: Claude (default), a local GGUF model through llama.cpp, or the offline responder.
+    pewa_llm: Literal["anthropic", "local", "dry-run"] = "anthropic"
+
     # Local model (Ask ATLAS). Prompts for the small model carry fewer evidence events than Claude's 40.
+    # The model file is chosen in Phase 2 (DECISIONS.md); until then both must be set to use `--llm local`.
+    pewa_local_model_repo: str = ""
+    pewa_local_model_file: str = ""
     pewa_local_max_evidence: int = 20
+    pewa_local_n_ctx: int = 8192
+    pewa_local_n_threads: int = Field(default_factory=lambda: max(1, (os.cpu_count() or 2)))
 
     # Dashboard: when set, every page except /healthz asks for this password (HTTP Basic auth).
     pewa_dashboard_password: SecretStr | None = None
