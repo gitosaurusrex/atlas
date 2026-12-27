@@ -373,10 +373,40 @@ seeded from `project-early-warning-agent` with its full history, and Ask ATLAS i
     few strong detector signals before they turn red. That's the gap a model should close. These are
     synthetic projects from a simulator whose stories were designed by hand; real-project validation
     is still open (#10).
-80. **The 100-label review sheet is `data/scenarios/label_review.md`** (`pewa scenarios review-sample`,
-    100 random non-ambiguous labels from the train split, seed 7). The builder read it while fixing
-    templates, but the spec asks for a review by hand from the person who designed the stories, so the
-    error rate is recorded here once that review is done.
+80. **Label review: 100 of 100 ratings agree, and 21 labels had text the packet didn't support, now fixed.**
+    The sheet is `data/scenarios/label_review.md`: 100 random non-ambiguous labels from the train split,
+    seed 7, made with `pewa scenarios review-sample`. The spec asked for a review by hand from the person
+    who designed the stories. On 27 Dec the person asked the build to proceed, so Claude did the review
+    instead. Treat it as a builder's review, not an independent one. The person can still review the sheet.
+    - **Ratings**: 100 of 100 match what the evidence showed on the date. Some greens show a severity-3
+      `burn_gap` after only one or two finished tickets (items 12 and 63). Those are deliberate: early
+      pace isn't a risk yet, and the guard would keep a model's amber green anyway.
+    - **Text**: 21 labels stated a story fact that the 20-event packet didn't show, or got it wrong.
+      An assessor can only cite what the packet holds, so each of these counted as wrong:
+      - 8 `due_date_churn` labels named the ticket that ran long and its cause after the note saying so
+        had fallen out of the packet. In several, the cited Slack note gave a different reason for the
+        second push.
+      - 5 `blocked_review` labels named the team, ticket or start date without packet evidence.
+      - 5 `owner_overload` labels listed interrupt tickets that weren't in the packet.
+      - 3 `scope_growth` labels left out the late-add tickets and so understated the growth (for example,
+        +31% instead of +38%).
+    - **Fixes** (`pewa/labels.py`, `pewa/scenarios/stories.py`):
+      - A story fact is used only once it is known and its text (each ticket key, team or PR) appears in
+        the packet's evidence. A start date is used only if the event that revealed it is in the packet.
+      - Lists of interrupts or dependent tickets keep only the items the packet shows.
+      - When no story template fits, new templates and push reasons say only what any packet shows
+        (for example, "It has been waiting on another team's review.").
+      - Scope growth counts the late-add batch once it's known (new `added_all`, `count_all` and
+        `pct_all` vars).
+      - Two new tests guard this. Every ticket key a non-green label names must appear in its packet,
+        and seed 37's late add must be counted. Both fail on the old code.
+    - **Effect**: all 80 projects still pass `pewa scenarios check`. The 3,272 labels have the same
+      ratings (amber 261, green 2,026, red 985), so the Phase 1 and Phase 2 label-agreement numbers
+      (#79, #81–88) still hold. Only rationale and risk text changed: in 21 of the 100 sampled labels, and in
+      516 of all 1,714 non-ambiguous amber and red labels (30%). Greens didn't change. That rate
+      matters for the Phase 4 fine-tuning data, which would otherwise have taught the model to state
+      facts it can't cite. The sheet now carries a verdict on
+      every item. Rerunning `review-sample` writes blank verdicts again.
 
 ## Ask ATLAS, Phase 2: local model and assessment baseline
 
