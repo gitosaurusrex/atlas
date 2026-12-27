@@ -27,12 +27,14 @@ from pewa.ingest import ingest as run_ingest
 from pewa.ingest import derive_outcomes, save_outcomes
 from pewa.llm import LLM, LLMAuthError, LLMError, timing_summary
 from pewa.models import Outcome
+from pewa.chat import cli as chat_cli
 from pewa.scenarios import cli as scenarios_cli
 from pewa.schemas import SOURCES
 
 app = typer.Typer(help="Project Early-Warning Agent", no_args_is_help=True, add_completion=False)
 app.add_typer(scenarios_cli.app, name="scenarios")
 app.command("labels")(scenarios_cli.labels_command)
+chat_cli.register(app)
 console = Console()
 err = Console(stderr=True, soft_wrap=True)
 

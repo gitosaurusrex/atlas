@@ -1,0 +1,5028 @@
+{
+ "label": "dry-run responder",
+ "model": "dry-run",
+ "embed_model": "BAAI/bge-small-en-v1.5",
+ "retry_on_invalid": false,
+ "started_at": "2026-12-27T13:42:33+00:00",
+ "hardware": "4 vCPU Intel(R) Xeon(R) Processor, no GPU",
+ "results": [
+  {
+   "id": "q001",
+   "project": "scn-065",
+   "as_of": "2026-01-26",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Team workspaces at risk?"
+   ],
+   "answer": "#yarrow-eng emeka.eriksen: \"Got pulled into YAR-61 and YAR-62 today, so Team workspaces (YAR-4) work will slow down a bit.\" [evt_012adf0dd91f]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_12",
+    "evt_012adf0dd91f",
+    "evt_50e8f9861d44",
+    "sig_34c6d83fc493",
+    "evt_83df2437b2c2",
+    "evt_8c5e50ffb25c",
+    "evt_43f07ab49a4c",
+    "evt_071f7424e5d0",
+    "evt_13f64ecec044",
+    "evt_9c5b85e24a13",
+    "asm_4",
+    "evt_33d48ae3b17c"
+   ],
+   "cited": [
+    "evt_012adf0dd91f"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_012adf0dd91f",
+    "evt_599311d0e46f",
+    "evt_6c045003f102",
+    "evt_992b5d8c52b1",
+    "evt_d72dbf116152"
+   ],
+   "key_points": [
+    "emeka.eriksen has several tickets in progress at once, including interrupt work YAR-61, YAR-62, YAR-63.",
+    "dmitri.velasquez asked for someone to take YAR-32; nobody had capacity."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.2,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 330,
+   "raw": "#yarrow-eng emeka.eriksen: \"Got pulled into YAR-61 and YAR-62 today, so Team workspaces (YAR-4) work will slow down a bit.\" [evt_012adf0dd91f]"
+  },
+  {
+   "id": "q002",
+   "project": "scn-065",
+   "as_of": "2026-01-26",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Feature flags service waiting on?"
+   ],
+   "answer": "#yarrow-eng olu.banerjee: \"Blocked on the security team's review of https://github.example/lowmeadow/yarrow-api/pull/113 for YAR-41. @malik.eriksen could you take a look?\" [evt_efc4eb478f41]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_efc4eb478f41",
+    "sig_1ec0d741cb45",
+    "evt_b70d2aad04f9",
+    "evt_c247cc114d9a",
+    "evt_4e7aff5a740f",
+    "evt_be64d6a9ec96",
+    "evt_0780ae81c856",
+    "evt_5789ccc7ce90",
+    "evt_31c2447e4c89",
+    "evt_78b95943ad63",
+    "evt_8d8a06bac92a",
+    "evt_58fa02616779"
+   ],
+   "cited": [
+    "evt_efc4eb478f41"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_be64d6a9ec96",
+    "evt_efc4eb478f41"
+   ],
+   "key_points": [
+    "olu.banerjee was waiting on malik.eriksen (security team) to review https://github.example/lowmeadow/yarrow-api/pull/113 for YAR-41."
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 70,
+   "raw": "#yarrow-eng olu.banerjee: \"Blocked on the security team's review of https://github.example/lowmeadow/yarrow-api/pull/113 for YAR-41. @malik.eriksen could you take a look?\" [evt_efc4eb478f41]"
+  },
+  {
+   "id": "q003",
+   "project": "scn-065",
+   "as_of": "2026-02-02",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Feature flags service this week?"
+   ],
+   "answer": "#yarrow-eng olu.banerjee: \"Security approved https://github.example/lowmeadow/yarrow-api/pull/113, merged. YAR-41 is unblocked \u2705\" [evt_43dfd49b0f96]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_43dfd49b0f96",
+    "evt_5b57fe4811a8",
+    "evt_ff884fc59f60",
+    "evt_481f7fed799a",
+    "evt_f392230c1c06",
+    "evt_42ae0e442c04",
+    "evt_5179b831017a",
+    "evt_ef6e64342408",
+    "evt_e67262bbdfdc",
+    "evt_8163ae532811",
+    "evt_713df89a4bb8",
+    "evt_a105c6fc98ff"
+   ],
+   "cited": [
+    "evt_43dfd49b0f96"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_21d4c08ea23a",
+    "evt_43dfd49b0f96",
+    "evt_5179b831017a"
+   ],
+   "key_points": [
+    "The security team approved https://github.example/lowmeadow/yarrow-api/pull/113 and it merged, unblocking YAR-41."
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 0.6666666666666666,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 98,
+   "raw": "#yarrow-eng olu.banerjee: \"Security approved https://github.example/lowmeadow/yarrow-api/pull/113, merged. YAR-41 is unblocked \u2705\" [evt_43dfd49b0f96]"
+  },
+  {
+   "id": "q004",
+   "project": "scn-065",
+   "as_of": "2026-02-16",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#yarrow-eng dmitri.velasquez: \"@emeka.eriksen how are you holding up? You have a lot in flight right now.\" [evt_f58b489ebb21]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_34c6d83fc493",
+    "sig_9b755d714adc",
+    "asm_25",
+    "evt_f58b489ebb21",
+    "evt_fb15469d7309",
+    "evt_d5c962507953",
+    "evt_639ae3b531d3",
+    "evt_1a9ff80c25f4",
+    "evt_9a89aa88e027",
+    "evt_3a78c7044098",
+    "evt_81f966fe14d5",
+    "evt_6fb1f29dbaab"
+   ],
+   "cited": [
+    "evt_f58b489ebb21"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "YAR-1 Search filters"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 142,
+   "raw": "#yarrow-eng dmitri.velasquez: \"@emeka.eriksen how are you holding up? You have a lot in flight right now.\" [evt_f58b489ebb21]"
+  },
+  {
+   "id": "q005",
+   "project": "scn-065",
+   "as_of": "2026-02-02",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What's the budget for Data export API?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_3fc49e143e60",
+    "evt_d1c23379340d",
+    "evt_405dc4799d22",
+    "evt_9ddbd1376a1a",
+    "evt_4bf27d08ca9b",
+    "evt_16e1064897ad",
+    "evt_db1d99cabd5c",
+    "evt_be300eb47046",
+    "evt_6b2157316a78",
+    "evt_c6568d586467",
+    "evt_b1104df68543",
+    "evt_d34afaad2e44"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 181,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q006",
+   "project": "scn-065",
+   "as_of": "2026-01-26",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "How late did Data export API end up being?"
+   ],
+   "answer": "#yarrow-standup esme.zielinski (thread reply): \"Today: YAR-34 (csv writer). Should have a PR up by end of day.\" [evt_4334e1440523]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_6",
+    "evt_4334e1440523",
+    "sig_71f7edbee7af",
+    "sig_35295e7151e1",
+    "sig_4a98bb3f3079",
+    "evt_405dc4799d22",
+    "evt_459cb86f6cf8",
+    "evt_ca4829b69696",
+    "evt_6ca97bf868bc",
+    "evt_baf8eba91e48",
+    "evt_0592be0c2854",
+    "evt_3b17b8434041"
+   ],
+   "cited": [
+    "evt_4334e1440523"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 198,
+   "raw": "#yarrow-standup esme.zielinski (thread reply): \"Today: YAR-34 (csv writer). Should have a PR up by end of day.\" [evt_4334e1440523]"
+  },
+  {
+   "id": "q007",
+   "project": "scn-066",
+   "as_of": "2026-08-31",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Search filters at risk?"
+   ],
+   "answer": "#tundra-eng gabriel.yilmaz (thread reply): \"Honestly not sure. We're waiting on the identity team for TUN-38, and 2 tickets are stuck behind it.\" [evt_01a885b8d245]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_23",
+    "sig_e792ca921fe7",
+    "asm_19",
+    "sig_a5c8c1912172",
+    "evt_01a885b8d245",
+    "evt_e751bd919d72",
+    "evt_82c3e0cd89ae",
+    "evt_d202ddc92003",
+    "evt_dd6c8707282a",
+    "evt_f81961e7aaee",
+    "evt_43643f5090b8",
+    "evt_cf1c55e45b1f"
+   ],
+   "cited": [
+    "evt_01a885b8d245"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_002a41a0b891",
+    "evt_43643f5090b8",
+    "evt_537123ec4ef4",
+    "evt_82c3e0cd89ae",
+    "evt_dc716b6061d1"
+   ],
+   "key_points": [
+    "gabriel.yilmaz is waiting on thandi.diallo (identity team) to review https://github.example/lowmeadow/tundra-api/pull/111 for TUN-38.",
+    "TUN-41 and TUN-44 can't proceed until TUN-38 lands.",
+    "The identity team requested changes on https://github.example/lowmeadow/tundra-api/pull/111."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.4,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 138,
+   "raw": "#tundra-eng gabriel.yilmaz (thread reply): \"Honestly not sure. We're waiting on the identity team for TUN-38, and 2 tickets are stuck behind it.\" [evt_01a885b8d245]"
+  },
+  {
+   "id": "q008",
+   "project": "scn-066",
+   "as_of": "2026-08-24",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Search filters waiting on?"
+   ],
+   "answer": "#tundra-standup gabriel.yilmaz (thread reply): \"Blocked on the identity team's review of TUN-38. Groundwork on TUN-41 meanwhile.\" [evt_e751bd919d72]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_e751bd919d72",
+    "evt_d202ddc92003",
+    "asm_19",
+    "sig_3b187581f46c",
+    "evt_82c3e0cd89ae",
+    "evt_dd6c8707282a",
+    "evt_f81961e7aaee",
+    "evt_43643f5090b8",
+    "evt_b8a484648344",
+    "evt_27d2a5e3c990",
+    "evt_002a41a0b891",
+    "evt_d2c069f1143c"
+   ],
+   "cited": [
+    "evt_e751bd919d72"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_002a41a0b891",
+    "evt_43643f5090b8"
+   ],
+   "key_points": [
+    "gabriel.yilmaz is waiting on thandi.diallo (identity team) to review https://github.example/lowmeadow/tundra-api/pull/111 for TUN-38."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 54,
+   "raw": "#tundra-standup gabriel.yilmaz (thread reply): \"Blocked on the identity team's review of TUN-38. Groundwork on TUN-41 meanwhile.\" [evt_e751bd919d72]"
+  },
+  {
+   "id": "q009",
+   "project": "scn-066",
+   "as_of": "2026-09-07",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Search filters this week?"
+   ],
+   "answer": "noor.alvarez changed due date of TUN-3 'Search filters': 2026-09-04 -> 2026-09-14 [evt_aee3b7cfeab6]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_aee3b7cfeab6",
+    "sig_9591aa83c9f7",
+    "evt_8a50aba5dccf",
+    "evt_4cad54a12b8f",
+    "evt_e4de47d2f346",
+    "evt_6291acc4d12f",
+    "asm_27",
+    "evt_5473f299966c",
+    "sig_48878c91601a",
+    "evt_66416d4cd65a",
+    "evt_fed7bf5fdad4",
+    "evt_24fd6dd5bf9a"
+   ],
+   "cited": [
+    "evt_aee3b7cfeab6"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_66416d4cd65a",
+    "evt_aee3b7cfeab6",
+    "evt_e05eba6d07ce",
+    "evt_fb7c7942c7d4"
+   ],
+   "key_points": [
+    "The due date of TUN-3 moved to 2026-09-14.",
+    "https://github.example/lowmeadow/tundra-api/pull/111 was approved and merged."
+   ],
+   "key_points_hit": [
+    true,
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 64,
+   "raw": "noor.alvarez changed due date of TUN-3 'Search filters': 2026-09-04 -> 2026-09-14 [evt_aee3b7cfeab6]"
+  },
+  {
+   "id": "q010",
+   "project": "scn-066",
+   "as_of": "2026-09-07",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#tundra-eng gabriel.yilmaz: \"Deploying to staging now.\" [evt_527a0771bd7b]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_e8358f72eaef",
+    "sig_69f6695e2fd2",
+    "sig_30cac00c28b5",
+    "sig_87b54dbedb16",
+    "evt_527a0771bd7b",
+    "evt_24afe87f8199",
+    "evt_537123ec4ef4",
+    "evt_2c80b196fa0e",
+    "evt_bdb017525c82",
+    "evt_09e77a55d4a6",
+    "evt_00cff849be07",
+    "evt_9c8aab946824"
+   ],
+   "cited": [
+    "evt_527a0771bd7b"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "TUN-3 Search filters"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 82,
+   "raw": "#tundra-eng gabriel.yilmaz: \"Deploying to staging now.\" [evt_527a0771bd7b]"
+  },
+  {
+   "id": "q011",
+   "project": "scn-066",
+   "as_of": "2026-09-28",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What's the budget for Calendar sync?"
+   ],
+   "answer": "#tundra-eng elif.haddad (thread reply): \"Yes please, it's the last piece for this part.\" [evt_aad97754e602]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_aad97754e602",
+    "evt_4dd0d4b4f887",
+    "asm_26",
+    "sig_42f478d9ee4c",
+    "evt_73b653f4d930",
+    "evt_f83bb8044edf",
+    "evt_5e6ba1d54baa",
+    "evt_1c09cde36467",
+    "evt_b33a8d87a38d",
+    "evt_de861c4da31d",
+    "evt_8c154af05258",
+    "evt_e88e7f4158e6"
+   ],
+   "cited": [
+    "evt_aad97754e602"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 52,
+   "raw": "#tundra-eng elif.haddad (thread reply): \"Yes please, it's the last piece for this part.\" [evt_aad97754e602]"
+  },
+  {
+   "id": "q012",
+   "project": "scn-066",
+   "as_of": "2026-08-17",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "How late did Search filters end up being?"
+   ],
+   "answer": "#tundra-standup gabriel.yilmaz (thread reply): \"Wrapped up some reviews, now on TUN-32. Should have a PR up by end of day.\" [evt_cc2d677da4f1]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_cc2d677da4f1",
+    "evt_3ce566b5fa9e",
+    "asm_15",
+    "sig_a5c8c1912172",
+    "evt_425770a62976",
+    "evt_b0514f7de1e5",
+    "evt_9f3991d8e97f",
+    "evt_e456eb2a378c",
+    "evt_50c21d5cd0ea",
+    "evt_496f97230aba",
+    "evt_f38da5e7dd6e",
+    "evt_574027206cf2"
+   ],
+   "cited": [
+    "evt_cc2d677da4f1"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 75,
+   "raw": "#tundra-standup gabriel.yilmaz (thread reply): \"Wrapped up some reviews, now on TUN-32. Should have a PR up by end of day.\" [evt_cc2d677da4f1]"
+  },
+  {
+   "id": "q013",
+   "project": "scn-067",
+   "as_of": "2026-09-07",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Loyalty points at risk?"
+   ],
+   "answer": "#zephyr-eng kofi.varga (thread reply): \"Still waiting on infra. ZEP-35 and ZEP-38 and ZEP-42 depend on it, so we can't proceed on those until it lands.\" [evt_f86484ba6add]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_34",
+    "asm_29",
+    "sig_a1fe1f4d9ad9",
+    "sig_91241a774f62",
+    "evt_f86484ba6add",
+    "evt_81c985fbf2e9",
+    "evt_5dd351a1a585",
+    "evt_1c5a4073762c",
+    "evt_09e51834c06f",
+    "evt_8493a48fa2de",
+    "evt_581ad2c7d82b",
+    "evt_ab3a0435b772"
+   ],
+   "cited": [
+    "evt_f86484ba6add"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_3050601b9c69",
+    "evt_4db3a8aa7395",
+    "evt_8493a48fa2de",
+    "evt_ed18bba2a5a8",
+    "evt_f86484ba6add"
+   ],
+   "key_points": [
+    "kofi.varga is waiting on soren.marchetti (infra team) to review https://github.example/mossgiel/zephyr-api/pull/125 for ZEP-32.",
+    "ZEP-35 and ZEP-38 and ZEP-42 can't proceed until ZEP-32 lands.",
+    "The infra team requested changes on https://github.example/mossgiel/zephyr-api/pull/125."
+   ],
+   "key_points_hit": [
+    false,
+    true,
+    false
+   ],
+   "recall_at_k": 0.4,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 254,
+   "raw": "#zephyr-eng kofi.varga (thread reply): \"Still waiting on infra. ZEP-35 and ZEP-38 and ZEP-42 depend on it, so we can't proceed on those until it lands.\" [evt_f86484ba6add]"
+  },
+  {
+   "id": "q014",
+   "project": "scn-067",
+   "as_of": "2026-08-17",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Search filters?",
+    "Who owns it?"
+   ],
+   "answer": "uma.garza created epic ZEP-3 'Search filters' (owner emeka.silva, due 2026-08-21) [evt_e4af56e2e1c2]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_e4af56e2e1c2",
+    "evt_220a4f710719",
+    "evt_343689f9b3a5",
+    "evt_b459b3197e0b",
+    "evt_690e62e44beb",
+    "evt_b42fa0a605da",
+    "evt_aeeb42854b05",
+    "evt_af539b54ebc0",
+    "evt_df24cd5e78de",
+    "evt_5e1b081c0262",
+    "evt_7e0b7ca1c2c0",
+    "sig_f7737ef04bee"
+   ],
+   "cited": [
+    "evt_e4af56e2e1c2"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_e4af56e2e1c2"
+   ],
+   "key_points": [
+    "emeka.silva"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 1236,
+   "raw": "uma.garza created epic ZEP-3 'Search filters' (owner emeka.silva, due 2026-08-21) [evt_e4af56e2e1c2]"
+  },
+  {
+   "id": "q015",
+   "project": "scn-067",
+   "as_of": "2026-08-24",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Loyalty points waiting on?"
+   ],
+   "answer": "#zephyr-standup kofi.varga (thread reply): \"Blocked on the infra team's review of ZEP-32. Groundwork on ZEP-35 meanwhile.\" [evt_1c5a4073762c]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_1c5a4073762c",
+    "evt_8493a48fa2de",
+    "sig_43f44639a06d",
+    "asm_29",
+    "evt_045d15f18549",
+    "evt_58df0605901f",
+    "evt_a2049c4797f2",
+    "evt_7a8ce2667753",
+    "evt_c0c10b005f9a",
+    "evt_5cbd84ac62b5",
+    "evt_0ba4586be1b9",
+    "evt_5de476050e35"
+   ],
+   "cited": [
+    "evt_1c5a4073762c"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_8493a48fa2de",
+    "evt_ed18bba2a5a8"
+   ],
+   "key_points": [
+    "kofi.varga is waiting on soren.marchetti (infra team) to review https://github.example/mossgiel/zephyr-api/pull/125 for ZEP-32."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 41,
+   "raw": "#zephyr-standup kofi.varga (thread reply): \"Blocked on the infra team's review of ZEP-32. Groundwork on ZEP-35 meanwhile.\" [evt_1c5a4073762c]"
+  },
+  {
+   "id": "q016",
+   "project": "scn-067",
+   "as_of": "2026-09-07",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Loyalty points this week?"
+   ],
+   "answer": "kofi.varga changed status of ZEP-32 'Earn rules': In Progress -> In Review [evt_575dbafe21d1]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_14b4251b6838",
+    "evt_575dbafe21d1",
+    "evt_af770cca5e99",
+    "evt_964888759a0d",
+    "evt_3baffcec061e",
+    "evt_04a2814d7aad",
+    "evt_63e3acc2d569",
+    "evt_9149a3e71551",
+    "evt_1f6af41cccd2",
+    "evt_0aba97949fbb",
+    "asm_39",
+    "sig_468134b51d31"
+   ],
+   "cited": [
+    "evt_575dbafe21d1"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_3050601b9c69",
+    "evt_4db3a8aa7395"
+   ],
+   "key_points": [
+    "The infra team requested changes on https://github.example/mossgiel/zephyr-api/pull/125."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 35,
+   "raw": "kofi.varga changed status of ZEP-32 'Earn rules': In Progress -> In Review [evt_575dbafe21d1]"
+  },
+  {
+   "id": "q017",
+   "project": "scn-067",
+   "as_of": "2026-09-21",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#zephyr-standup rania.varga (thread reply): \"Wrapped up some reviews, now on ZEP-71. Writing tests now.\" [evt_a97c13ee4bf4]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_a97c13ee4bf4",
+    "evt_f26440d23133",
+    "evt_3050601b9c69",
+    "evt_9026409caed6",
+    "evt_9997e7eebdde",
+    "evt_592ef284eb92",
+    "evt_0d0ebd0946b7",
+    "evt_2d0ea9ad9c0d",
+    "evt_2428635e54dd",
+    "evt_8196a06537e8",
+    "evt_4aee66a8769a",
+    "evt_20a4354e5d06"
+   ],
+   "cited": [
+    "evt_a97c13ee4bf4"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "ZEP-4 Loyalty points"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 81,
+   "raw": "#zephyr-standup rania.varga (thread reply): \"Wrapped up some reviews, now on ZEP-71. Writing tests now.\" [evt_a97c13ee4bf4]"
+  },
+  {
+   "id": "q018",
+   "project": "scn-067",
+   "as_of": "2026-07-27",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What is dmitri.sandoval's salary?"
+   ],
+   "answer": "dmitri.sandoval created ZEP-19 'Limiter docs' under ZEP-2 (3 pts, assignee dmitri.sandoval) [evt_15f43587bf3a]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_15f43587bf3a",
+    "evt_1e0c96f77d0e",
+    "evt_7fefb0022ce9",
+    "evt_1df2aea0157d",
+    "evt_890296638b97",
+    "evt_b4ce985879df",
+    "evt_d2ac91b318a4",
+    "evt_d26c7438e298",
+    "evt_2491eb330698",
+    "evt_728d21723217",
+    "evt_6481e8560cad",
+    "evt_a39b3a848a8f"
+   ],
+   "cited": [
+    "evt_15f43587bf3a"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 775,
+   "raw": "dmitri.sandoval created ZEP-19 'Limiter docs' under ZEP-2 (3 pts, assignee dmitri.sandoval) [evt_15f43587bf3a]"
+  },
+  {
+   "id": "q019",
+   "project": "scn-067",
+   "as_of": "2026-08-10",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Search filters ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_baf6a95f14b1",
+    "evt_87b2d5a9e5f1",
+    "evt_2d16e11ceb2e",
+    "evt_90de4526bfec",
+    "evt_7a52abe9797e",
+    "evt_480375a125ab",
+    "evt_94ff267cde63",
+    "evt_bf2154b2e524",
+    "evt_5c8547af8f5f",
+    "evt_fbda938275e2",
+    "evt_d1fefb1ffaec",
+    "evt_2e1336995705"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 119,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q020",
+   "project": "scn-068",
+   "as_of": "2026-06-15",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Billing portal at risk?"
+   ],
+   "answer": "#rookery-eng jin.farouk: \"Billing portal (ROK-5) is tracking about 1 week behind with the added scope.\" [evt_c2ed8f053479]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_25",
+    "evt_c2ed8f053479",
+    "sig_b10e4a766cf2",
+    "sig_70e8a3ba3acf",
+    "asm_20",
+    "evt_4f8cad037c18",
+    "evt_aba33e68712f",
+    "evt_0835a56d33ea",
+    "evt_da3227a2f094",
+    "evt_ef7413583403",
+    "evt_bbab6180bb21",
+    "evt_e191fad3f9fa"
+   ],
+   "cited": [
+    "evt_c2ed8f053479"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0835a56d33ea",
+    "evt_42411b2479cf",
+    "evt_461a028ba35f",
+    "evt_aba33e68712f",
+    "evt_b2bc890f06ca",
+    "evt_c2ed8f053479"
+   ],
+   "key_points": [
+    "Product review added scope to ROK-5: ROK-91, ROK-92, ROK-93 (3 tickets on top of 10).",
+    "jin.farouk said ROK-5 is tracking about 1 week(s) behind with the added scope."
+   ],
+   "key_points_hit": [
+    false,
+    true
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 48,
+   "raw": "#rookery-eng jin.farouk: \"Billing portal (ROK-5) is tracking about 1 week behind with the added scope.\" [evt_c2ed8f053479]"
+  },
+  {
+   "id": "q021",
+   "project": "scn-068",
+   "as_of": "2026-06-15",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Rate limiter?",
+    "Who owns it?"
+   ],
+   "answer": "malik.sorensen created epic ROK-4 'Rate limiter' (owner isak.alvarez, due 2026-06-19) [evt_8f88dcc88628]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_8f88dcc88628",
+    "evt_da9bbb209c3a",
+    "evt_291ded1607c3",
+    "evt_74246fd03eb6",
+    "evt_0142a1658dc1",
+    "evt_7779539a89b8",
+    "evt_31e882759bd1",
+    "evt_883271abd11b",
+    "evt_4571260b6ce8",
+    "evt_d8e31ace2d21",
+    "evt_b118481cbc26",
+    "evt_a0128dc39900"
+   ],
+   "cited": [
+    "evt_8f88dcc88628"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_8f88dcc88628"
+   ],
+   "key_points": [
+    "isak.alvarez"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 297,
+   "raw": "malik.sorensen created epic ROK-4 'Rate limiter' (owner isak.alvarez, due 2026-06-19) [evt_8f88dcc88628]"
+  },
+  {
+   "id": "q022",
+   "project": "scn-068",
+   "as_of": "2026-06-08",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Data export API waiting on?"
+   ],
+   "answer": "#rookery-standup lars.halvorsen (thread reply): \"Blocked on the mobile platform team's review of ROK-13. Groundwork on ROK-15 meanwhile.\" [evt_1d43faa33390]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_1d43faa33390",
+    "evt_e16ac4cc64bd",
+    "asm_17",
+    "evt_36368b84ada2",
+    "sig_9a362ea185d8",
+    "evt_42726b5a55ce",
+    "evt_a6cc8a0d2616",
+    "evt_a45703ee8397",
+    "sig_2869e4dd57eb",
+    "evt_2cd6527291ca",
+    "evt_1fc9511fc986",
+    "evt_8c089eb3f3e6"
+   ],
+   "cited": [
+    "evt_1d43faa33390"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_2cd6527291ca",
+    "evt_a6cc8a0d2616"
+   ],
+   "key_points": [
+    "lars.halvorsen is waiting on dmitri.adeyemi (mobile platform team) to review https://github.example/brackenridge-software/rookery-api/pull/110 for ROK-13."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 929,
+   "raw": "#rookery-standup lars.halvorsen (thread reply): \"Blocked on the mobile platform team's review of ROK-13. Groundwork on ROK-15 meanwhile.\" [evt_1d43faa33390]"
+  },
+  {
+   "id": "q023",
+   "project": "scn-068",
+   "as_of": "2026-06-22",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Data export API this week?"
+   ],
+   "answer": "lars.halvorsen changed status of ROK-15 'Signed download links': In Progress -> In Review [evt_3ba8e496a3c5]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_3ba8e496a3c5",
+    "evt_954251ee46bb",
+    "evt_e88d61eb4a59",
+    "sig_ddeeb6d16884",
+    "asm_27",
+    "evt_b3b236dd5e56",
+    "sig_f0c285c7f156",
+    "evt_69619ba087e5",
+    "evt_8c6fc5913229",
+    "evt_b04ec9c3cec4",
+    "evt_1284207541a2",
+    "evt_bab1a8f54fa1"
+   ],
+   "cited": [
+    "evt_3ba8e496a3c5"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_69619ba087e5",
+    "evt_8c6fc5913229",
+    "evt_954251ee46bb",
+    "evt_b3b236dd5e56"
+   ],
+   "key_points": [
+    "The due date of ROK-2 moved to 2026-07-01.",
+    "https://github.example/brackenridge-software/rookery-api/pull/110 was approved and merged."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 147,
+   "raw": "lars.halvorsen changed status of ROK-15 'Signed download links': In Progress -> In Review [evt_3ba8e496a3c5]"
+  },
+  {
+   "id": "q024",
+   "project": "scn-068",
+   "as_of": "2026-06-29",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#rookery-standup jin.farouk (thread reply): \"Wrapped up some reviews, now on ROK-55. Writing tests now.\" [evt_f2d630842156]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_f2d630842156",
+    "asm_27",
+    "evt_6fad22b5d51d",
+    "asm_30",
+    "asm_17",
+    "evt_a1ece8a5ab43",
+    "evt_a656ebf4ed20",
+    "asm_22",
+    "evt_b9d41a091994",
+    "evt_7e773f2fc9db",
+    "evt_c9232a22bba5",
+    "evt_1af1bde44260"
+   ],
+   "cited": [
+    "evt_f2d630842156"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "ROK-2 Data export API"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 59,
+   "raw": "#rookery-standup jin.farouk (thread reply): \"Wrapped up some reviews, now on ROK-55. Writing tests now.\" [evt_f2d630842156]"
+  },
+  {
+   "id": "q025",
+   "project": "scn-068",
+   "as_of": "2026-05-25",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What's the budget for Audit logging?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_9300b5cf023c",
+    "evt_1e0642a56fa4",
+    "evt_c574b8325f72",
+    "evt_a653ccf0646d",
+    "asm_6",
+    "evt_a5295fbaa9a9",
+    "evt_d30ae6fba0e6",
+    "evt_343be77b7f40",
+    "sig_e4de7fdefa86",
+    "asm_1",
+    "evt_6bed00a55ea6",
+    "evt_1c5f731233db"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 27,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q026",
+   "project": "scn-068",
+   "as_of": "2026-06-01",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Billing portal ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "asm_10",
+    "sig_ceb01f82c12f",
+    "evt_38e1f92e384d",
+    "asm_5",
+    "asm_15",
+    "evt_cdc41c73c6a5",
+    "evt_74a5661ceda7",
+    "evt_75582a6c2639",
+    "evt_ef7413583403",
+    "evt_e08977944bc7",
+    "evt_a311b38bc1fd",
+    "evt_993d6b951b77"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 297,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q027",
+   "project": "scn-069",
+   "as_of": "2026-03-16",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Data export API at risk?"
+   ],
+   "answer": "#lantern-eng joon.petrov: \"Data export API (LAN-2) is tracking about 1 week behind with the added scope.\" [evt_5c9aeb751ec3]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_20",
+    "asm_26",
+    "evt_5c9aeb751ec3",
+    "sig_81f958a7de2a",
+    "sig_4e6352d72212",
+    "evt_da3970c0dc59",
+    "evt_9afc83917113",
+    "evt_05c8cd0afbdd",
+    "evt_af74e27b77ad",
+    "evt_f5a01bb76747",
+    "evt_0901750fd6e8",
+    "evt_155e9ce1f1ea"
+   ],
+   "cited": [
+    "evt_5c9aeb751ec3"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_05c8cd0afbdd",
+    "evt_46aaade778fd",
+    "evt_5c9aeb751ec3",
+    "evt_5f16b17fb354",
+    "evt_aefb1a980777",
+    "evt_af74e27b77ad",
+    "evt_c19e50e0340a",
+    "evt_da3970c0dc59"
+   ],
+   "key_points": [
+    "Later LAN-106 were also added.",
+    "Product review added scope to LAN-2: LAN-102, LAN-103, LAN-104, LAN-105 (4 tickets on top of 11).",
+    "joon.petrov said LAN-2 is tracking about 1 week(s) behind with the added scope."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    true
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 247,
+   "raw": "#lantern-eng joon.petrov: \"Data export API (LAN-2) is tracking about 1 week behind with the added scope.\" [evt_5c9aeb751ec3]"
+  },
+  {
+   "id": "q028",
+   "project": "scn-069",
+   "as_of": "2026-03-09",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Shipping labels?",
+    "Who owns it?"
+   ],
+   "answer": "bea.abara created epic LAN-1 'Shipping labels' (owner oren.takahashi, due 2026-03-20) [evt_0ff9c57a0f62]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_0ff9c57a0f62",
+    "evt_01369ce6f73f",
+    "evt_3b3e33349e99",
+    "sig_3f626c9aaccc",
+    "evt_625e6f77ae7c",
+    "sig_7d0a52878591",
+    "evt_db7b691de957",
+    "evt_9dc3f6c9e186",
+    "evt_9235dbb98456",
+    "evt_bc7cfbbdc4ad",
+    "evt_133c2dd58128",
+    "evt_6d410c4d05be"
+   ],
+   "cited": [
+    "evt_0ff9c57a0f62"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0ff9c57a0f62"
+   ],
+   "key_points": [
+    "oren.takahashi"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 343,
+   "raw": "bea.abara created epic LAN-1 'Shipping labels' (owner oren.takahashi, due 2026-03-20) [evt_0ff9c57a0f62]"
+  },
+  {
+   "id": "q029",
+   "project": "scn-069",
+   "as_of": "2026-03-30",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Inventory sync waiting on?"
+   ],
+   "answer": "#lantern-standup fiona.silva (thread reply): \"Still waiting on the billing review for LAN-28. Working on the next ticket meanwhile.\" [evt_b5f340601e00]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_b5f340601e00",
+    "evt_5944c957a0fe",
+    "evt_bd15be8a5407",
+    "asm_41",
+    "sig_db8c0e5b92a0",
+    "evt_17c4ddd304a0",
+    "evt_54f4e4bd68f2",
+    "evt_90e6abdee20f",
+    "evt_8a2076c63b7d",
+    "evt_1ada6716e2ce",
+    "evt_db3a72a33385",
+    "evt_b16c85719010"
+   ],
+   "cited": [
+    "evt_b5f340601e00"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_9fa5237df8df",
+    "evt_bd15be8a5407"
+   ],
+   "key_points": [
+    "fiona.silva was waiting on fiona.adeyemi (billing team) to review https://github.example/harrowgate-digital/lantern-api/pull/137 for LAN-28."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 44,
+   "raw": "#lantern-standup fiona.silva (thread reply): \"Still waiting on the billing review for LAN-28. Working on the next ticket meanwhile.\" [evt_b5f340601e00]"
+  },
+  {
+   "id": "q030",
+   "project": "scn-069",
+   "as_of": "2026-03-23",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Data export API this week?"
+   ],
+   "answer": "joon.petrov: merged PR harrowgate-digital/lantern-web#127 'Export retries' [evt_8f73c0eaa9a5]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_8f73c0eaa9a5",
+    "evt_2e6b936ccb69",
+    "evt_7896fc36418e",
+    "sig_16ebc213f871",
+    "evt_5944ba4ad7ac",
+    "asm_32",
+    "evt_66944de1b5c8",
+    "evt_0f1d087b65ad",
+    "evt_c0d08a7e9bb8",
+    "evt_9991ecbc879a",
+    "evt_ad888c0923c1",
+    "evt_cf7abc3f75d7"
+   ],
+   "cited": [
+    "evt_8f73c0eaa9a5"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_2e6b936ccb69",
+    "evt_684ca7dde7a0"
+   ],
+   "key_points": [
+    "The due date of LAN-2 moved to 2026-03-26."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 268,
+   "raw": "joon.petrov: merged PR harrowgate-digital/lantern-web#127 'Export retries' [evt_8f73c0eaa9a5]"
+  },
+  {
+   "id": "q031",
+   "project": "scn-069",
+   "as_of": "2026-02-23",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "How many users will Team workspaces bring in next quarter?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "sig_52768f04e54d",
+    "asm_10",
+    "evt_c84a272597f4",
+    "evt_b0544899acda",
+    "evt_78d5a866ee29",
+    "evt_7a8a374432be",
+    "asm_4",
+    "evt_098d37a2f5f1",
+    "evt_7cd4c42fe03e",
+    "evt_abf4abe46630",
+    "evt_733449c1c3ac",
+    "evt_7c005c985514"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 489,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q032",
+   "project": "scn-069",
+   "as_of": "2026-03-02",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Data export API ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "asm_14",
+    "evt_36da9e3b9cd7",
+    "evt_002655e59c8a",
+    "evt_0f1986b23708",
+    "evt_75d3a7d274ef",
+    "evt_bc538b117034",
+    "asm_2",
+    "evt_c9eb4f497945",
+    "asm_8",
+    "evt_f6fb82ec2996",
+    "evt_a2ff06bd840f",
+    "evt_690359af9728"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 141,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q033",
+   "project": "scn-070",
+   "as_of": "2026-08-24",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is SSO integration at risk?"
+   ],
+   "answer": "#kestrel-eng yara.brandt (thread reply): \"How much does that put the Sep 04 date at risk?\" [evt_72e6f3ea5faf]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_19",
+    "evt_72e6f3ea5faf",
+    "sig_8c661e56f87a",
+    "sig_2db3bab5a847",
+    "asm_7",
+    "evt_1d99ce6a1ec7",
+    "evt_66dc2c2f0837",
+    "evt_d8524dc2fb11",
+    "evt_d46d86275dd5",
+    "evt_36a3a34207a3",
+    "evt_c1d07cededab",
+    "evt_3fbbada29461"
+   ],
+   "cited": [
+    "evt_72e6f3ea5faf"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_1bfab390c758",
+    "evt_1d99ce6a1ec7",
+    "evt_66dc2c2f0837"
+   ],
+   "key_points": [
+    "The due date of KES-3 moved to 2026-09-14.",
+    "KES-57 is taking longer than planned because the edge cases in the API contract turned out messier than expected."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.6666666666666666,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 95,
+   "raw": "#kestrel-eng yara.brandt (thread reply): \"How much does that put the Sep 04 date at risk?\" [evt_72e6f3ea5faf]"
+  },
+  {
+   "id": "q034",
+   "project": "scn-070",
+   "as_of": "2026-08-24",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Loyalty points?",
+    "Who owns it?"
+   ],
+   "answer": "yara.brandt created epic KES-1 'Loyalty points' (owner nadia.eriksen, due 2026-08-28) [evt_c04f4462663b]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_c04f4462663b",
+    "evt_07447520ab8c",
+    "evt_f6500b2ab6bd",
+    "evt_14d0054accbd",
+    "evt_78d885551426",
+    "evt_2c0256a44d58",
+    "evt_ab6aead788f0",
+    "evt_bb4fc2e0236a",
+    "evt_8c8089923620",
+    "evt_4c8417c22503",
+    "evt_1c952edbd6ab",
+    "evt_9963f6736591"
+   ],
+   "cited": [
+    "evt_c04f4462663b"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_c04f4462663b"
+   ],
+   "key_points": [
+    "nadia.eriksen"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 163,
+   "raw": "yara.brandt created epic KES-1 'Loyalty points' (owner nadia.eriksen, due 2026-08-28) [evt_c04f4462663b]"
+  },
+  {
+   "id": "q035",
+   "project": "scn-070",
+   "as_of": "2026-09-07",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Feature flags service waiting on?"
+   ],
+   "answer": "#kestrel-standup soren.petrov (thread reply): \"Still waiting on the ledger review for KES-14. Working on the next ticket meanwhile.\" [evt_2ffe71f98546]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_2ffe71f98546",
+    "evt_84841ab009e3",
+    "asm_26",
+    "sig_3aa799c8623a",
+    "evt_36730f8173ad",
+    "evt_e2821d17e72b",
+    "evt_36b55e0bc714",
+    "evt_92b23c664fff",
+    "evt_8533ffea39b7",
+    "evt_624cb978b4e0",
+    "evt_43c110be0761",
+    "evt_55ecf56a3d0a"
+   ],
+   "cited": [
+    "evt_2ffe71f98546"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_36b55e0bc714",
+    "evt_84841ab009e3"
+   ],
+   "key_points": [
+    "soren.petrov was waiting on bea.abara (ledger team) to review https://github.example/saffron-works/kestrel-api/pull/137 for KES-14."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 112,
+   "raw": "#kestrel-standup soren.petrov (thread reply): \"Still waiting on the ledger review for KES-14. Working on the next ticket meanwhile.\" [evt_2ffe71f98546]"
+  },
+  {
+   "id": "q036",
+   "project": "scn-070",
+   "as_of": "2026-08-17",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Loyalty points this week?"
+   ],
+   "answer": "nadia.eriksen changed status of KES-11 'Tier calculation': To Do -> In Progress [evt_b42252b83a11]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_b42252b83a11",
+    "evt_e1a32a1766c6",
+    "evt_76c3b4181c5d",
+    "evt_544d86d8d236",
+    "evt_ea856965a28a",
+    "evt_a7ba3b25906a",
+    "evt_19144802ef43",
+    "evt_1c952edbd6ab",
+    "evt_dc99f09b05f1",
+    "evt_895ad2bc1ee5",
+    "evt_c7801a2d37ac",
+    "evt_1c0c55fe7396"
+   ],
+   "cited": [
+    "evt_b42252b83a11"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_1c952edbd6ab",
+    "evt_1ce29c4313cf",
+    "evt_7d9adfa2aa2a",
+    "evt_8b5df44cddcf",
+    "evt_e1acd8153073",
+    "evt_efc923ce4f9a"
+   ],
+   "key_points": [
+    "Product review added scope to KES-1: KES-80, KES-81, KES-82, KES-83 (4 tickets on top of 13)."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.16666666666666666,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 38,
+   "raw": "nadia.eriksen changed status of KES-11 'Tier calculation': To Do -> In Progress [evt_b42252b83a11]"
+  },
+  {
+   "id": "q037",
+   "project": "scn-070",
+   "as_of": "2026-08-10",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "How many users will Feature flags service bring in next quarter?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_80072381613b",
+    "evt_558f4d8dc449",
+    "asm_2",
+    "asm_6",
+    "asm_10",
+    "evt_4f641fd3cc2c",
+    "evt_c3d4a30ea2db",
+    "evt_fb0672bd4868",
+    "evt_6a4eb135b774",
+    "evt_b804f4a12f76",
+    "evt_3973b170c65f",
+    "evt_2ccb34ec7713"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 25,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q038",
+   "project": "scn-070",
+   "as_of": "2026-08-17",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "How late did Mobile checkout end up being?"
+   ],
+   "answer": "#kestrel-eng oren.sandoval: \"PR up for KES-43: https://github.example/saffron-works/kestrel-api/pull/107\" [evt_2ca2b856da59]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_12",
+    "sig_8d6c82e7589d",
+    "asm_16",
+    "sig_3ee80eb118a4",
+    "evt_2ca2b856da59",
+    "evt_5a3d1fbbc8fb",
+    "evt_64e0c6eff02c",
+    "evt_67fbfc03b070",
+    "evt_b10d04878359",
+    "evt_c69cbc8251c7",
+    "evt_b1853f669939",
+    "evt_0c2cb637ed14"
+   ],
+   "cited": [
+    "evt_2ca2b856da59"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 43,
+   "raw": "#kestrel-eng oren.sandoval: \"PR up for KES-43: https://github.example/saffron-works/kestrel-api/pull/107\" [evt_2ca2b856da59]"
+  },
+  {
+   "id": "q039",
+   "project": "scn-071",
+   "as_of": "2026-05-11",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Inventory sync at risk?"
+   ],
+   "answer": "#borealis-eng ravi.zielinski (thread reply): \"Honestly not sure. We're waiting on the identity team for BOR-49, and 2 tickets are stuck behind it.\" [evt_d19e1000b063]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_23",
+    "asm_41",
+    "sig_c447c1011335",
+    "asm_29",
+    "evt_d19e1000b063",
+    "evt_7684b8b82972",
+    "evt_8c24529c6734",
+    "evt_f771d411ee08",
+    "evt_3fe7483f3c1b",
+    "evt_1ea47afb4b37",
+    "evt_e6d2d2568c28",
+    "evt_973ad838669f"
+   ],
+   "cited": [
+    "evt_d19e1000b063"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0ca3b541299d",
+    "evt_261d9c1ca705",
+    "evt_7684b8b82972",
+    "evt_9f17a71ffd80",
+    "evt_e6d2d2568c28"
+   ],
+   "key_points": [
+    "ravi.zielinski is waiting on nadia.zielinski (identity team) to review https://github.example/tidewater-systems/borealis-api/pull/128 for BOR-49.",
+    "BOR-53 and BOR-57 can't proceed until BOR-49 lands.",
+    "The identity team requested changes on https://github.example/tidewater-systems/borealis-api/pull/128."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.4,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 65,
+   "raw": "#borealis-eng ravi.zielinski (thread reply): \"Honestly not sure. We're waiting on the identity team for BOR-49, and 2 tickets are stuck behind it.\" [evt_d19e1000b063]"
+  },
+  {
+   "id": "q040",
+   "project": "scn-071",
+   "as_of": "2026-04-20",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Feature flags service?",
+    "Who owns it?"
+   ],
+   "answer": "zeynep.farouk created epic BOR-2 'Feature flags service' (owner bilal.andersen, due 2026-05-15) [evt_ce381a87b9d5]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_ce381a87b9d5",
+    "evt_f2d6ea30a287",
+    "evt_2158268d4240",
+    "evt_14374a6849b9",
+    "evt_11d3584b6241",
+    "evt_a2afbc38dc10",
+    "evt_f385cd94730a",
+    "evt_30775386d52f",
+    "evt_7f75398d7d02",
+    "evt_f89a22bc8f20",
+    "evt_45e2b5d5f6a7",
+    "evt_312cd42e0895"
+   ],
+   "cited": [
+    "evt_ce381a87b9d5"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_ce381a87b9d5"
+   ],
+   "key_points": [
+    "bilal.andersen"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 722,
+   "raw": "zeynep.farouk created epic BOR-2 'Feature flags service' (owner bilal.andersen, due 2026-05-15) [evt_ce381a87b9d5]"
+  },
+  {
+   "id": "q041",
+   "project": "scn-071",
+   "as_of": "2026-04-27",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Inventory sync waiting on?"
+   ],
+   "answer": "#borealis-standup ravi.zielinski (thread reply): \"Blocked on the identity team's review of BOR-49. Groundwork on BOR-53 meanwhile.\" [evt_8c24529c6734]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_8c24529c6734",
+    "sig_d8cd83a534d4",
+    "evt_e6d2d2568c28",
+    "asm_35",
+    "evt_a1b29fd9938b",
+    "evt_9f17a71ffd80",
+    "evt_dd07d6809724",
+    "evt_09abc7abda62",
+    "evt_7510392b1b2f",
+    "evt_d4e660c18c0f",
+    "evt_71c7ea9543da",
+    "evt_057a436aa84c"
+   ],
+   "cited": [
+    "evt_8c24529c6734"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_9f17a71ffd80",
+    "evt_e6d2d2568c28"
+   ],
+   "key_points": [
+    "ravi.zielinski is waiting on nadia.zielinski (identity team) to review https://github.example/tidewater-systems/borealis-api/pull/128 for BOR-49."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 41,
+   "raw": "#borealis-standup ravi.zielinski (thread reply): \"Blocked on the identity team's review of BOR-49. Groundwork on BOR-53 meanwhile.\" [evt_8c24529c6734]"
+  },
+  {
+   "id": "q042",
+   "project": "scn-071",
+   "as_of": "2026-05-11",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Inventory sync this week?"
+   ],
+   "answer": "mateo.petrov changed status of BOR-106 'Inventory sync: metrics and alerts': To Do -> In Progress [evt_d3aed85142bb]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_f348216aa855",
+    "evt_d3aed85142bb",
+    "evt_d115f5108e7d",
+    "evt_2b46f98bbb9b",
+    "evt_19474531f63d",
+    "evt_9ab0ef0faf88",
+    "evt_35b161dd961d",
+    "evt_8ac548d0fa7f",
+    "evt_501bb1349fc5",
+    "evt_2c7535e1b9e6",
+    "evt_19c5d1dcfdf3",
+    "evt_63354c3a6f87"
+   ],
+   "cited": [
+    "evt_d3aed85142bb"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0ca3b541299d",
+    "evt_19474531f63d",
+    "evt_261d9c1ca705",
+    "evt_63354c3a6f87"
+   ],
+   "key_points": [
+    "The identity team requested changes on https://github.example/tidewater-systems/borealis-api/pull/128.",
+    "https://github.example/tidewater-systems/borealis-api/pull/128 was approved and merged."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 42,
+   "raw": "mateo.petrov changed status of BOR-106 'Inventory sync: metrics and alerts': To Do -> In Progress [evt_d3aed85142bb]"
+  },
+  {
+   "id": "q043",
+   "project": "scn-071",
+   "as_of": "2026-05-18",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#borealis-eng valentina.sorensen (thread reply): \"Green now \u2705\" [evt_e79791ac9143]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_e79791ac9143",
+    "asm_50",
+    "sig_dff76b6bf42c",
+    "sig_edaff06baa84",
+    "sig_fd8c90d871d0",
+    "sig_10178f60fa52",
+    "evt_bcfbb73b4be8",
+    "sig_9fc3b6641888",
+    "evt_96df41ec5baa",
+    "evt_f4e6438afa12",
+    "evt_5140f3a618e1",
+    "evt_f02b1d12d531"
+   ],
+   "cited": [
+    "evt_e79791ac9143"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "BOR-2 Feature flags service"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 880,
+   "raw": "#borealis-eng valentina.sorensen (thread reply): \"Green now \u2705\" [evt_e79791ac9143]"
+  },
+  {
+   "id": "q044",
+   "project": "scn-071",
+   "as_of": "2026-05-11",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What's the budget for Inventory sync?"
+   ],
+   "answer": "#borealis-standup ravi.zielinski (thread reply): \"Blocked on the identity team's review of BOR-49. Groundwork on BOR-53 meanwhile.\" [evt_8c24529c6734]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_8c24529c6734",
+    "evt_3fe7483f3c1b",
+    "asm_47",
+    "asm_41",
+    "evt_c3842900ef6a",
+    "asm_35",
+    "sig_3c93680f3834",
+    "evt_973ad838669f",
+    "evt_d19e1000b063",
+    "evt_f771d411ee08",
+    "evt_1ea47afb4b37",
+    "evt_7684b8b82972"
+   ],
+   "cited": [
+    "evt_8c24529c6734"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 232,
+   "raw": "#borealis-standup ravi.zielinski (thread reply): \"Blocked on the identity team's review of BOR-49. Groundwork on BOR-53 meanwhile.\" [evt_8c24529c6734]"
+  },
+  {
+   "id": "q045",
+   "project": "scn-071",
+   "as_of": "2026-04-27",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Inventory sync ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "sig_6ef1a76f4f78",
+    "sig_c447c1011335",
+    "asm_29",
+    "evt_664379073ad1",
+    "evt_8c24529c6734",
+    "evt_c3842900ef6a",
+    "evt_9f17a71ffd80",
+    "evt_1b797c740e7a",
+    "evt_09abc7abda62",
+    "evt_fed6987802e4",
+    "evt_d497f4e1a7c6",
+    "evt_593dfa825b7e"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 386,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q046",
+   "project": "scn-072",
+   "as_of": "2026-08-31",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Inventory sync at risk?"
+   ],
+   "answer": "#vireo-eng aiko.alvarez: \"Is Inventory sync (VIR-1) still looking ok for Sep 04? Feels a bit slow.\" [evt_ae8fde3e9ffb]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_21",
+    "asm_11",
+    "sig_40e01cfbd4db",
+    "asm_16",
+    "evt_ae8fde3e9ffb",
+    "evt_81b0441c5291",
+    "evt_e13ace9c03d6",
+    "evt_1c0c52a71da2",
+    "evt_15a6d2f0e4a5",
+    "evt_124a6f83db2a",
+    "evt_74d2d51038ea",
+    "evt_7bdd5f731133"
+   ],
+   "cited": [
+    "evt_ae8fde3e9ffb"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_86b6d1427fe2",
+    "evt_ae8fde3e9ffb"
+   ],
+   "key_points": [
+    "aiko.alvarez asked whether VIR-1 is on track; valentina.banerjee said a few things took longer than estimated."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 71,
+   "raw": "#vireo-eng aiko.alvarez: \"Is Inventory sync (VIR-1) still looking ok for Sep 04? Feels a bit slow.\" [evt_ae8fde3e9ffb]"
+  },
+  {
+   "id": "q047",
+   "project": "scn-072",
+   "as_of": "2026-08-31",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Loyalty points?",
+    "Who owns it?"
+   ],
+   "answer": "aiko.alvarez created epic VIR-4 'Loyalty points' (owner ravi.abara, due 2026-09-04) [evt_700965ea1329]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_700965ea1329",
+    "evt_c2f64b314d02",
+    "sig_3edff13e759b",
+    "evt_f3ab3f028274",
+    "evt_dbbb9b482cd4",
+    "evt_0ebb42d9bcf7",
+    "evt_799b8eff9b32",
+    "evt_70151d71f716",
+    "evt_ef3a195467bb",
+    "evt_7606b75aec98",
+    "evt_3076ee36d657",
+    "evt_dfc2de165179"
+   ],
+   "cited": [
+    "evt_700965ea1329"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_700965ea1329"
+   ],
+   "key_points": [
+    "ravi.abara"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 640,
+   "raw": "aiko.alvarez created epic VIR-4 'Loyalty points' (owner ravi.abara, due 2026-09-04) [evt_700965ea1329]"
+  },
+  {
+   "id": "q048",
+   "project": "scn-072",
+   "as_of": "2026-08-24",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Loyalty points waiting on?"
+   ],
+   "answer": "#vireo-standup ravi.abara (thread reply): \"Blocked on the mobile platform team's review of VIR-65. Groundwork on VIR-67 meanwhile.\" [evt_799b8eff9b32]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_799b8eff9b32",
+    "evt_cd25cc230870",
+    "evt_ef3a195467bb",
+    "asm_19",
+    "evt_684386501130",
+    "sig_6e047369dd1d",
+    "evt_b75d8834cd09",
+    "evt_868aa4dfc16a",
+    "evt_2fc4168e09b0",
+    "evt_c7696d6f0350",
+    "evt_49a103dc7b03",
+    "sig_cd4e10439aee"
+   ],
+   "cited": [
+    "evt_799b8eff9b32"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_2fc4168e09b0",
+    "evt_b75d8834cd09"
+   ],
+   "key_points": [
+    "ravi.abara is waiting on olu.varga (mobile platform team) to review https://github.example/northgate-apps/vireo-api/pull/107 for VIR-65."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 337,
+   "raw": "#vireo-standup ravi.abara (thread reply): \"Blocked on the mobile platform team's review of VIR-65. Groundwork on VIR-67 meanwhile.\" [evt_799b8eff9b32]"
+  },
+  {
+   "id": "q049",
+   "project": "scn-072",
+   "as_of": "2026-09-07",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Loyalty points this week?"
+   ],
+   "answer": "ravi.abara changed status of VIR-65 'Loyalty reporting': In Review -> Done [evt_fa780dba30fb]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_ec330cea4823",
+    "evt_fa780dba30fb",
+    "evt_2ab670e64a6b",
+    "evt_0463b9245025",
+    "asm_29",
+    "evt_88c3532cfcaa",
+    "evt_b7e5d3ff918c",
+    "sig_101c5dd4222c",
+    "evt_50e87ff3ccbf",
+    "evt_2f83ddc8cb4b"
+   ],
+   "cited": [
+    "evt_fa780dba30fb"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0463b9245025",
+    "evt_50e87ff3ccbf",
+    "evt_88c3532cfcaa",
+    "evt_b7e5d3ff918c"
+   ],
+   "key_points": [
+    "The due date of VIR-4 moved to 2026-09-14.",
+    "https://github.example/northgate-apps/vireo-api/pull/107 was approved and merged."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 394,
+   "raw": "ravi.abara changed status of VIR-65 'Loyalty reporting': In Review -> Done [evt_fa780dba30fb]"
+  },
+  {
+   "id": "q050",
+   "project": "scn-072",
+   "as_of": "2026-09-07",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#vireo-eng kofi.kaur (thread reply): \"Green now \u2705\" [evt_4f70158a4d94]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_4f70158a4d94",
+    "evt_61574d86f0fc",
+    "evt_feaf4aaded8f",
+    "sig_5295852864f4",
+    "evt_f73e016560f8",
+    "evt_7733612352c9",
+    "evt_0a98f3c3de38",
+    "evt_24c1b2cbcfb2",
+    "evt_115d56beb962",
+    "sig_3edff13e759b",
+    "asm_27",
+    "evt_165b8fd28dcb"
+   ],
+   "cited": [
+    "evt_4f70158a4d94"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "VIR-2 Customer health dashboard",
+    "VIR-4 Loyalty points"
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 855,
+   "raw": "#vireo-eng kofi.kaur (thread reply): \"Green now \u2705\" [evt_4f70158a4d94]"
+  },
+  {
+   "id": "q051",
+   "project": "scn-072",
+   "as_of": "2026-08-24",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Data export API in the all-hands?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_ab4d081d56d1",
+    "evt_b3f6e3a70464",
+    "evt_b08ca4e64c93",
+    "evt_adb2808aec6b",
+    "evt_a958fe7a5e07",
+    "evt_6e6115d0f634",
+    "evt_08c20c725b25",
+    "evt_38709c2af9bc",
+    "evt_726ddb7f5060",
+    "evt_8f53437e1cfa",
+    "evt_c1d0cad45919",
+    "evt_467f3e795a59"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 917,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q052",
+   "project": "scn-072",
+   "as_of": "2026-08-24",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Loyalty points ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_684386501130",
+    "evt_2231c6415103",
+    "evt_1a3854ac3c31",
+    "evt_cd25cc230870",
+    "evt_a09f8c6fb322",
+    "evt_189dde250889",
+    "evt_62e83feee116",
+    "evt_4ebdb7f2e945",
+    "asm_19",
+    "evt_4affb5c3fd71",
+    "sig_cd4e10439aee",
+    "sig_6ffe177385ec"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 837,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q053",
+   "project": "scn-073",
+   "as_of": "2026-07-13",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Image pipeline at risk?"
+   ],
+   "answer": "#fjord-eng elif.rahman: \"Image pipeline (FJD-4) is tracking about 2 weeks behind with the added scope.\" [evt_05ff817c8aa6]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_28",
+    "asm_22",
+    "evt_05ff817c8aa6",
+    "sig_8716572f7d0a",
+    "sig_95a38559e88d",
+    "evt_a02e04617fdd",
+    "evt_ef783fe3d45f",
+    "evt_d96f6731627b",
+    "evt_6d86810ea963",
+    "evt_81e15e1d1049",
+    "evt_a116b9f0d5e4",
+    "evt_4d5cb8207c08"
+   ],
+   "cited": [
+    "evt_05ff817c8aa6"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_05ff817c8aa6",
+    "evt_0ce3258c648b",
+    "evt_429b7fc10da9",
+    "evt_4d5cb8207c08",
+    "evt_6d86810ea963",
+    "evt_a02e04617fdd",
+    "evt_b02283133e3a",
+    "evt_c4bc0fdd5e23",
+    "evt_ef783fe3d45f"
+   ],
+   "key_points": [
+    "Later FJD-93 and FJD-94 were also added.",
+    "The due date of FJD-4 moved to 2026-08-03.",
+    "Product review added scope to FJD-4: FJD-90, FJD-91, FJD-92 (3 tickets on top of 8)."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.5555555555555556,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 49,
+   "raw": "#fjord-eng elif.rahman: \"Image pipeline (FJD-4) is tracking about 2 weeks behind with the added scope.\" [evt_05ff817c8aa6]"
+  },
+  {
+   "id": "q054",
+   "project": "scn-073",
+   "as_of": "2026-07-13",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Invoice PDFs?",
+    "Who owns it?"
+   ],
+   "answer": "greta.adeyemi created epic FJD-2 'Invoice PDFs' (owner zara.ito, due 2026-07-17) [evt_fdc70d47a403]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_fdc70d47a403",
+    "evt_43e417a5ac24",
+    "evt_b36a9a97a3dc",
+    "evt_447a2ac0204b",
+    "evt_5e45a8aa3d29",
+    "evt_bb16181cf3d6",
+    "evt_9e1f32654e45",
+    "evt_f5dc348cf9a5",
+    "evt_317f3bcc3ad1",
+    "evt_6d0e6f00285e",
+    "evt_672ac0a67e8b",
+    "evt_73c54878fcb9"
+   ],
+   "cited": [
+    "evt_fdc70d47a403"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_fdc70d47a403"
+   ],
+   "key_points": [
+    "zara.ito"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 98,
+   "raw": "greta.adeyemi created epic FJD-2 'Invoice PDFs' (owner zara.ito, due 2026-07-17) [evt_fdc70d47a403]"
+  },
+  {
+   "id": "q055",
+   "project": "scn-073",
+   "as_of": "2026-07-20",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Loyalty points waiting on?"
+   ],
+   "answer": "#fjord-standup chidi.okafor (thread reply): \"Still waiting on the infra review for FJD-11. Working on the next ticket meanwhile.\" [evt_2ee3e324f944]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_2ee3e324f944",
+    "evt_b65e6970a5f5",
+    "evt_bbdfc4a06395",
+    "sig_bfae63282cfe",
+    "evt_b6dd6601d6ad",
+    "evt_3b0137ea50c6",
+    "evt_659d3376fa40",
+    "evt_b13dde4f04fe",
+    "evt_ae75afd02451",
+    "evt_d54420955dc0",
+    "evt_f05f8986a4dc",
+    "evt_3c350ad53fb0"
+   ],
+   "cited": [
+    "evt_2ee3e324f944"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_b13dde4f04fe",
+    "evt_bbdfc4a06395"
+   ],
+   "key_points": [
+    "chidi.okafor was waiting on rania.marchetti (infra team) to review https://github.example/harrowgate-digital/fjord-api/pull/123 for FJD-11."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 60,
+   "raw": "#fjord-standup chidi.okafor (thread reply): \"Still waiting on the infra review for FJD-11. Working on the next ticket meanwhile.\" [evt_2ee3e324f944]"
+  },
+  {
+   "id": "q056",
+   "project": "scn-073",
+   "as_of": "2026-07-13",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Partner webhooks this week?"
+   ],
+   "answer": "jin.alvarez changed status of FJD-54 'Webhook replay': In Review -> In Progress [evt_9866ca4e29ac]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_852843b7b7c2",
+    "evt_9866ca4e29ac",
+    "evt_74dd1bd441ed",
+    "asm_27",
+    "sig_35433c94c2c8",
+    "sig_5a92d1b8d3b9",
+    "evt_76f81b530fa1",
+    "evt_0a8db5f32ba1",
+    "evt_143f0ac2f444",
+    "evt_95e7a7387c7c",
+    "evt_fd28908e39c4",
+    "evt_fed028aa5582"
+   ],
+   "cited": [
+    "evt_9866ca4e29ac"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_4096386c6101",
+    "evt_def4050c3b5d"
+   ],
+   "key_points": [
+    "The infra team requested changes on https://github.example/harrowgate-digital/fjord-api/pull/111."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 35,
+   "raw": "jin.alvarez changed status of FJD-54 'Webhook replay': In Review -> In Progress [evt_9866ca4e29ac]"
+  },
+  {
+   "id": "q057",
+   "project": "scn-073",
+   "as_of": "2026-07-27",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#fjord-eng jin.alvarez: \"Infra requested changes on https://github.example/harrowgate-digital/fjord-api/pull/111. Reworking now.\" [evt_4096386c6101]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_4621b266c2c4",
+    "sig_5a92d1b8d3b9",
+    "asm_28",
+    "asm_34",
+    "asm_21",
+    "sig_0f940388ea47",
+    "sig_6d6fc357dc30",
+    "asm_40",
+    "evt_4096386c6101",
+    "evt_c2a019f62798",
+    "evt_6f4b294c5857",
+    "asm_33"
+   ],
+   "cited": [
+    "evt_4096386c6101"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "FJD-3 Partner webhooks",
+    "FJD-4 Image pipeline"
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 58,
+   "raw": "#fjord-eng jin.alvarez: \"Infra requested changes on https://github.example/harrowgate-digital/fjord-api/pull/111. Reworking now.\" [evt_4096386c6101]"
+  },
+  {
+   "id": "q058",
+   "project": "scn-073",
+   "as_of": "2026-07-06",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Invoice PDFs in the all-hands?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_b259904beb2f",
+    "evt_bf322b7b3874",
+    "evt_8b65453614ed",
+    "evt_130710625c43",
+    "evt_63824012a7b4",
+    "evt_e22d0b1bf826",
+    "evt_41320d7cb151",
+    "evt_4104abdde42a",
+    "evt_ab959f347de3",
+    "evt_1d576e4b12e1",
+    "evt_9dffa065333c",
+    "evt_3915d0611524"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 30,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q059",
+   "project": "scn-073",
+   "as_of": "2026-07-06",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Image pipeline ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_d96f6731627b",
+    "evt_4d5cb8207c08",
+    "evt_3814b902cbc9",
+    "evt_dc8489800f0a",
+    "evt_510e3d9299f3",
+    "evt_d13443647c11",
+    "evt_6904b2a7653e",
+    "evt_8cb4d5fcf8d2",
+    "evt_e86902ecf14b",
+    "evt_18e07aabcbb6",
+    "sig_40bebb276d7a",
+    "sig_95a38559e88d"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 31,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q060",
+   "project": "scn-074",
+   "as_of": "2026-07-13",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Calendar sync at risk?"
+   ],
+   "answer": "#halcyon-eng lucia.sandoval (thread reply): \"How much does that put the Jul 24 date at risk?\" [evt_a4d4203daa44]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_21",
+    "asm_26",
+    "evt_a4d4203daa44",
+    "sig_e3d563a7a71c",
+    "sig_911775eed1f4",
+    "evt_d34aba102a68",
+    "evt_9c71fa6b296a",
+    "evt_bcc06bad7fe4",
+    "evt_ea3231391429",
+    "evt_89c303dae415",
+    "evt_7c91ff354de0",
+    "evt_6830ee55d71b"
+   ],
+   "cited": [
+    "evt_a4d4203daa44"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_a80f752673c6",
+    "evt_dd09387f4bf5",
+    "evt_ea3231391429"
+   ],
+   "key_points": [
+    "The due date of HAL-1 moved to 2026-08-03.",
+    "HAL-10 is taking longer than planned because the test environment setup turned out messier than expected."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.3333333333333333,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 56,
+   "raw": "#halcyon-eng lucia.sandoval (thread reply): \"How much does that put the Jul 24 date at risk?\" [evt_a4d4203daa44]"
+  },
+  {
+   "id": "q061",
+   "project": "scn-074",
+   "as_of": "2026-07-13",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Tax calculation?",
+    "Who owns it?"
+   ],
+   "answer": "lucia.sandoval created epic HAL-4 'Tax calculation' (owner bea.eriksen, due 2026-07-24) [evt_67e722ef6a29]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_67e722ef6a29",
+    "evt_c75d9b971c5f",
+    "evt_5a7e87b2c29c",
+    "evt_8e71106a826c",
+    "sig_fccfcc6619a4",
+    "sig_933b3e936482",
+    "evt_ce54e5d7e501",
+    "evt_025bc7fa20c1",
+    "evt_ba27d1f47fee",
+    "evt_36fedcefec63",
+    "evt_2e2b60731d60",
+    "evt_a0d8f024d3b4"
+   ],
+   "cited": [
+    "evt_67e722ef6a29"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_67e722ef6a29"
+   ],
+   "key_points": [
+    "bea.eriksen"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 109,
+   "raw": "lucia.sandoval created epic HAL-4 'Tax calculation' (owner bea.eriksen, due 2026-07-24) [evt_67e722ef6a29]"
+  },
+  {
+   "id": "q062",
+   "project": "scn-074",
+   "as_of": "2026-07-20",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Image pipeline waiting on?"
+   ],
+   "answer": "elif.brandt requested review of PR tidewater-systems/halcyon-api#106 'Moderation hook' from camila.reyes [evt_85a82e713d07]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_85a82e713d07",
+    "evt_c5d3792a55e1",
+    "sig_eeb0dd42ef68",
+    "asm_35",
+    "evt_5d13255500e8",
+    "evt_2adaa3c29e50",
+    "evt_b5c12e74ddd4",
+    "evt_32812eb8c4b8",
+    "evt_5a9ce14cbf33",
+    "evt_482272e5e73c",
+    "evt_7bf2ce23dd3f",
+    "evt_902ba61fe73f"
+   ],
+   "cited": [
+    "evt_85a82e713d07"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_32812eb8c4b8",
+    "evt_c5d3792a55e1"
+   ],
+   "key_points": [
+    "elif.brandt was waiting on zeynep.velasquez (identity team) to review https://github.example/tidewater-systems/halcyon-api/pull/132 for HAL-57."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 281,
+   "raw": "elif.brandt requested review of PR tidewater-systems/halcyon-api#106 'Moderation hook' from camila.reyes [evt_85a82e713d07]"
+  },
+  {
+   "id": "q063",
+   "project": "scn-074",
+   "as_of": "2026-07-27",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Tax calculation this week?"
+   ],
+   "answer": "elif.brandt changed status of HAL-91 'Tax calculation: performance pass': In Review -> Done [evt_97bd04795421]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_97bd04795421",
+    "evt_544e1d034f33",
+    "evt_6faac9948413",
+    "evt_4bfd5591b885",
+    "evt_3a81a91e6642",
+    "evt_6fa7a2f9b8c0",
+    "evt_0b2d1e6a7de0",
+    "evt_bff22cc9b2a8",
+    "sig_2ea107e6063d",
+    "evt_178f19cecd37",
+    "asm_39",
+    "evt_4db0e85a9287"
+   ],
+   "cited": [
+    "evt_97bd04795421"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_3a81a91e6642",
+    "evt_bff22cc9b2a8"
+   ],
+   "key_points": [
+    "The due date of HAL-4 moved to 2026-08-04."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 44,
+   "raw": "elif.brandt changed status of HAL-91 'Tax calculation: performance pass': In Review -> Done [evt_97bd04795421]"
+  },
+  {
+   "id": "q064",
+   "project": "scn-074",
+   "as_of": "2026-06-15",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What's the budget for Tax calculation?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_fbf03c1a2800",
+    "evt_b76d7c438e66",
+    "evt_90b500fc5d85",
+    "evt_4715e2c849f3",
+    "evt_d52dfaf70b31",
+    "evt_ec5d83c959d3",
+    "evt_d6b8d2212795",
+    "evt_8e71106a826c",
+    "evt_866ee8a3c61f",
+    "evt_79378837e1b2",
+    "evt_c75d9b971c5f",
+    "evt_988c8284a1a1"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 40,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q065",
+   "project": "scn-074",
+   "as_of": "2026-07-06",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Calendar sync ship on time?"
+   ],
+   "answer": "#halcyon-standup zeynep.chen (thread reply): \"Today: HAL-9 (time zone handling). All good.\" [evt_67eaa2c193b2]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_67eaa2c193b2",
+    "evt_a448cb1dd35d",
+    "evt_224a3033cf6e",
+    "evt_bcc06bad7fe4",
+    "evt_d34aba102a68",
+    "evt_9c71fa6b296a",
+    "evt_adf1399e9422",
+    "evt_d6639b4b9cc0",
+    "evt_f3b36bdebd22",
+    "evt_a4d4203daa44",
+    "evt_a27428a6faf2",
+    "evt_ec0b31c7111f"
+   ],
+   "cited": [
+    "evt_67eaa2c193b2"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 32,
+   "raw": "#halcyon-standup zeynep.chen (thread reply): \"Today: HAL-9 (time zone handling). All good.\" [evt_67eaa2c193b2]"
+  },
+  {
+   "id": "q066",
+   "project": "scn-075",
+   "as_of": "2026-08-31",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is SSO integration at risk?"
+   ],
+   "answer": "#tundra-eng lars.velasquez (thread reply): \"Thanks. Let's see how it affects the Sep 18 date.\" [evt_9fc376484442]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_29",
+    "asm_35",
+    "sig_92917c192790",
+    "sig_accd3584d97c",
+    "evt_9fc376484442",
+    "evt_846b9714f1ef",
+    "evt_8ece5fd52b40",
+    "evt_793543b7e8ea",
+    "evt_ac463f234e2a",
+    "evt_1987c7901acf",
+    "evt_27d3168bb219",
+    "evt_8e267e80536b"
+   ],
+   "cited": [
+    "evt_9fc376484442"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0c035442f614",
+    "evt_28b7278903c6",
+    "evt_7bea1065d50a",
+    "evt_846b9714f1ef",
+    "evt_8ece5fd52b40",
+    "evt_cc92d51e6c4d",
+    "evt_d03c26c78590",
+    "evt_e96550f2ea69",
+    "evt_f20b6b9c817e",
+    "evt_f537dfec86fd",
+    "evt_f5e4d60373b7"
+   ],
+   "key_points": [
+    "Later TUN-112 and TUN-113 were also added.",
+    "Product review added scope to TUN-5: TUN-104, TUN-105, TUN-106, TUN-107, TUN-108, TUN-109, TUN-110, TUN-111 (8 tickets on top of 22)."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.18181818181818182,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 54,
+   "raw": "#tundra-eng lars.velasquez (thread reply): \"Thanks. Let's see how it affects the Sep 18 date.\" [evt_9fc376484442]"
+  },
+  {
+   "id": "q067",
+   "project": "scn-075",
+   "as_of": "2026-08-31",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Usage metering?",
+    "Who owns it?"
+   ],
+   "answer": "lars.velasquez created epic TUN-1 'Usage metering' (owner amara.chen, due 2026-09-11) [evt_024c6f695b8f]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_024c6f695b8f",
+    "evt_3ad3bd55bfc8",
+    "evt_85f06de9614d",
+    "evt_839ae1fa626b",
+    "evt_550b050c34e1",
+    "evt_b426207344c3",
+    "evt_62b630969213",
+    "evt_329e3376a192",
+    "evt_fa07d0ab38aa",
+    "evt_6c9a32f22281",
+    "evt_a59523352b14",
+    "evt_6f444b6b3818"
+   ],
+   "cited": [
+    "evt_024c6f695b8f"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_024c6f695b8f"
+   ],
+   "key_points": [
+    "amara.chen"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 78,
+   "raw": "lars.velasquez created epic TUN-1 'Usage metering' (owner amara.chen, due 2026-09-11) [evt_024c6f695b8f]"
+  },
+  {
+   "id": "q068",
+   "project": "scn-075",
+   "as_of": "2026-08-24",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Usage metering waiting on?"
+   ],
+   "answer": "amara.chen requested review of PR fernmoss-labs/tundra-api#113 'Hourly rollups' from jin.ito [evt_39964da36e4a]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_39964da36e4a",
+    "evt_0b71125fe1ac",
+    "evt_0a37fea29c5e",
+    "sig_877b3a4f940a",
+    "evt_d1c2decf053f",
+    "evt_55be94c3178e",
+    "evt_0308d6757fd6",
+    "evt_1d03bf10a55a",
+    "evt_0598440d8747",
+    "evt_2139348225c3",
+    "evt_6b94f52d23a1",
+    "evt_3b26386c10f5"
+   ],
+   "cited": [
+    "evt_39964da36e4a"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_0598440d8747",
+    "evt_326e9f79438d"
+   ],
+   "key_points": [
+    "amara.chen is waiting on Quorra SMS for a short-code approval to continue TUN-29."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 46,
+   "raw": "amara.chen requested review of PR fernmoss-labs/tundra-api#113 'Hourly rollups' from jin.ito [evt_39964da36e4a]"
+  },
+  {
+   "id": "q069",
+   "project": "scn-075",
+   "as_of": "2026-09-14",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on SSO integration this week?"
+   ],
+   "answer": "#tundra-eng yusuf.dalton: \"SSO integration (TUN-5) is tracking about 1 week behind with the added scope.\" [evt_6e6975d358b0]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_6e6975d358b0",
+    "evt_37bd19c10f70",
+    "evt_f8e081965565",
+    "evt_35ef029e879d",
+    "evt_a5078deada15",
+    "evt_3aa713324c12",
+    "evt_01b0eba04869",
+    "evt_918eef005d60",
+    "evt_568613b984da",
+    "evt_1af82f8322ba",
+    "evt_0edffd73b7ef",
+    "evt_18dddc5a91c4"
+   ],
+   "cited": [
+    "evt_6e6975d358b0"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_6e6975d358b0"
+   ],
+   "key_points": [
+    "yusuf.dalton said TUN-5 is tracking about 1 week(s) behind with the added scope."
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 400,
+   "raw": "#tundra-eng yusuf.dalton: \"SSO integration (TUN-5) is tracking about 1 week behind with the added scope.\" [evt_6e6975d358b0]"
+  },
+  {
+   "id": "q070",
+   "project": "scn-075",
+   "as_of": "2026-09-28",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#tundra-eng lars.velasquez: \"Pushing Tax calculation (TUN-2) again, now Sep 30: a dependency upgrade broke the build.\" [evt_7cecee99afe5]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_1c9e683a8908",
+    "sig_0f73e8235ad3",
+    "sig_2a7907f76141",
+    "sig_87cb81c6ac42",
+    "sig_dfc71c0e960b",
+    "evt_7cecee99afe5",
+    "sig_1c1f3346f6b4",
+    "evt_df84b99a935d",
+    "sig_dccecee107ab",
+    "asm_34",
+    "evt_a3c88cfab8a6",
+    "evt_b1ec47befa37"
+   ],
+   "cited": [
+    "evt_7cecee99afe5"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "TUN-7 Team workspaces"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 162,
+   "raw": "#tundra-eng lars.velasquez: \"Pushing Tax calculation (TUN-2) again, now Sep 30: a dependency upgrade broke the build.\" [evt_7cecee99afe5]"
+  },
+  {
+   "id": "q071",
+   "project": "scn-075",
+   "as_of": "2026-10-05",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "How much has Tax calculation cost so far?"
+   ],
+   "answer": "#tundra-eng lars.velasquez (thread reply): \"How much does that put the Sep 18 date at risk?\" [evt_b02a6e6c162a]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_b02a6e6c162a",
+    "evt_4df196ee49c1",
+    "evt_34d63ab4c0ec",
+    "evt_b3ea49a6d024",
+    "evt_d6da3410b317",
+    "evt_01fefbeb118a",
+    "evt_f64a9453f29e",
+    "evt_b9ad89aadccd",
+    "evt_ef3316c3ab96",
+    "evt_04d4e8be48e9",
+    "evt_320709ab20a6",
+    "evt_bb963c49b5c6"
+   ],
+   "cited": [
+    "evt_b02a6e6c162a"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 249,
+   "raw": "#tundra-eng lars.velasquez (thread reply): \"How much does that put the Sep 18 date at risk?\" [evt_b02a6e6c162a]"
+  },
+  {
+   "id": "q072",
+   "project": "scn-075",
+   "as_of": "2026-08-24",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "When did Team workspaces ship?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_123b6aeb445c",
+    "evt_c66995adb8b7",
+    "evt_34d9be073790",
+    "evt_e2d9e8fea805",
+    "evt_41d377dd0dce",
+    "evt_08495952c41a",
+    "asm_24",
+    "evt_10b629703fa4",
+    "sig_08bbcd413203",
+    "evt_349f8051249f",
+    "evt_07d9ca56cf77",
+    "asm_30"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 143,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q073",
+   "project": "scn-076",
+   "as_of": "2026-08-24",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Loyalty points at risk?"
+   ],
+   "answer": "#nimbus-eng camila.novak: \"Loyalty points (NIM-1) moves to Sep 09: we lost over a week waiting on Oaksend Mail.\" [evt_9ab408f3bbd3]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_21",
+    "asm_16",
+    "sig_d4f395027f6a",
+    "asm_11",
+    "evt_9ab408f3bbd3",
+    "evt_a17fea881479",
+    "evt_3040b6073849",
+    "evt_c890816e5efc",
+    "evt_87cde7d9d3d0",
+    "evt_219ce5d48c89",
+    "evt_6b7ad7401d1a",
+    "evt_8f5d063b43c5"
+   ],
+   "cited": [
+    "evt_9ab408f3bbd3"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_22e45756ce2a",
+    "evt_2f16cbb37c4d",
+    "evt_9ab408f3bbd3",
+    "evt_a864e1dc76e0",
+    "evt_dc4d622fce43"
+   ],
+   "key_points": [
+    "The due date of NIM-1 moved to 2026-09-09.",
+    "noor.petrov is waiting on Oaksend Mail for domain verification to continue NIM-15.",
+    "NIM-15 and NIM-10 can't proceed until Oaksend Mail delivers domain verification."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.2,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 51,
+   "raw": "#nimbus-eng camila.novak: \"Loyalty points (NIM-1) moves to Sep 09: we lost over a week waiting on Oaksend Mail.\" [evt_9ab408f3bbd3]"
+  },
+  {
+   "id": "q074",
+   "project": "scn-076",
+   "as_of": "2026-08-24",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Calendar sync?",
+    "Who owns it?"
+   ],
+   "answer": "camila.novak created epic NIM-4 'Calendar sync' (owner ines.novak, due 2026-08-28) [evt_63310f3e1c28]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_63310f3e1c28",
+    "evt_c9d85ae3091a",
+    "evt_b388cc4ecfe2",
+    "evt_c2b5ec00a13f",
+    "sig_0f58ac3a694c",
+    "sig_8418a3adae3f",
+    "evt_dfef43440f2b",
+    "evt_8ff6af8c5882",
+    "evt_7f1b41e646c6",
+    "evt_0b239dd21f2b",
+    "sig_217f70a66ba8",
+    "evt_a6f635c996e9"
+   ],
+   "cited": [
+    "evt_63310f3e1c28"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_63310f3e1c28"
+   ],
+   "key_points": [
+    "ines.novak"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 309,
+   "raw": "camila.novak created epic NIM-4 'Calendar sync' (owner ines.novak, due 2026-08-28) [evt_63310f3e1c28]"
+  },
+  {
+   "id": "q075",
+   "project": "scn-076",
+   "as_of": "2026-08-17",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Loyalty points waiting on?"
+   ],
+   "answer": "noor.petrov requested review of PR saffron-works/nimbus-api#104 'Redeem at checkout' from wen.novak [evt_93763be0334b]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_93763be0334b",
+    "evt_861c5243dcca",
+    "sig_fe0a9b0dc42c",
+    "evt_a94cf538ad92",
+    "evt_21d83247f029",
+    "evt_cbbc9ec3ef06",
+    "asm_16",
+    "evt_e43a7b9b17ac",
+    "evt_794da3b500a7",
+    "evt_1147988d821d",
+    "evt_e8f7f422b185",
+    "evt_5aee96ab0cc8"
+   ],
+   "cited": [
+    "evt_93763be0334b"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_2f16cbb37c4d",
+    "evt_a864e1dc76e0"
+   ],
+   "key_points": [
+    "noor.petrov is waiting on Oaksend Mail for domain verification to continue NIM-15."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 127,
+   "raw": "noor.petrov requested review of PR saffron-works/nimbus-api#104 'Redeem at checkout' from wen.novak [evt_93763be0334b]"
+  },
+  {
+   "id": "q076",
+   "project": "scn-076",
+   "as_of": "2026-08-24",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Loyalty points this week?"
+   ],
+   "answer": "camila.novak changed due date of NIM-1 'Loyalty points': 2026-08-28 -> 2026-09-09 [evt_dc4d622fce43]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_dc4d622fce43",
+    "evt_9ab408f3bbd3",
+    "evt_6c9b0b43d827",
+    "asm_21",
+    "evt_100511f1e1d4",
+    "sig_86a09a3965b5",
+    "evt_cf302ac98669",
+    "evt_82db8f96cf55",
+    "evt_0af6c69aa6cf",
+    "sig_c8b30d615094",
+    "evt_dc0151c926cf",
+    "evt_8f5d063b43c5"
+   ],
+   "cited": [
+    "evt_dc4d622fce43"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_9ab408f3bbd3",
+    "evt_dc0151c926cf",
+    "evt_dc4d622fce43"
+   ],
+   "key_points": [
+    "The due date of NIM-1 moved to 2026-09-09.",
+    "Oaksend Mail sent domain verification and work on NIM-15 resumed."
+   ],
+   "key_points_hit": [
+    true,
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 292,
+   "raw": "camila.novak changed due date of NIM-1 'Loyalty points': 2026-08-28 -> 2026-09-09 [evt_dc4d622fce43]"
+  },
+  {
+   "id": "q077",
+   "project": "scn-076",
+   "as_of": "2026-08-24",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#nimbus-eng dara.andersen: \"Deploying to staging now.\" [evt_0012a5a3db35]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_217f70a66ba8",
+    "sig_0f58ac3a694c",
+    "evt_0012a5a3db35",
+    "evt_39b7aea751d1",
+    "evt_651b9320aef9",
+    "evt_6530a48cff5e",
+    "evt_35a01762b399",
+    "sig_8418a3adae3f",
+    "evt_72c26ad75e8b",
+    "evt_5fe8852655db",
+    "evt_1ca90ffaed3d",
+    "evt_5c7c4f668f66"
+   ],
+   "cited": [
+    "evt_0012a5a3db35"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "NIM-1 Loyalty points"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 137,
+   "raw": "#nimbus-eng dara.andersen: \"Deploying to staging now.\" [evt_0012a5a3db35]"
+  },
+  {
+   "id": "q078",
+   "project": "scn-076",
+   "as_of": "2026-08-24",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "Which vendor contract covers Loyalty points, and when does it renew?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "asm_16",
+    "evt_dc4d622fce43",
+    "evt_794da3b500a7",
+    "evt_e43a7b9b17ac",
+    "evt_c61e47fd54a8",
+    "sig_c8b30d615094",
+    "evt_dd6c6d68d06e",
+    "asm_21",
+    "evt_f61dcc9903ef",
+    "evt_9ab408f3bbd3",
+    "evt_ba71684d0c84",
+    "evt_d2fe7c690cd7"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 132,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q079",
+   "project": "scn-076",
+   "as_of": "2026-08-17",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "How late did Mobile checkout end up being?"
+   ],
+   "answer": "#nimbus-standup esme.moreau (thread reply): \"Wrapped up some reviews, now on NIM-16. Should have a PR up by end of day.\" [evt_5c7c4f668f66]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_17",
+    "sig_5c5c081982a5",
+    "evt_5c7c4f668f66",
+    "asm_7",
+    "evt_1ca0840ed116",
+    "sig_f5118716bab8",
+    "evt_41e1d2c3000b",
+    "evt_e3521c34c197",
+    "evt_ff467932eb76",
+    "evt_c2449e8b1f02",
+    "evt_fbd81a6c92e5",
+    "evt_cf0cca054e35"
+   ],
+   "cited": [
+    "evt_5c7c4f668f66"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 163,
+   "raw": "#nimbus-standup esme.moreau (thread reply): \"Wrapped up some reviews, now on NIM-16. Should have a PR up by end of day.\" [evt_5c7c4f668f66]"
+  },
+  {
+   "id": "q080",
+   "project": "scn-077",
+   "as_of": "2026-05-04",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Customer health dashboard at risk?"
+   ],
+   "answer": "oren.sandoval changed status of NIM-10 'Churn risk flags': To Do -> In Progress [evt_85578ab7e801]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_26",
+    "asm_31",
+    "sig_7381c6e26036",
+    "sig_927d6372e8bb",
+    "evt_85578ab7e801",
+    "evt_d7b6f649acd2",
+    "evt_3738ccb00f68",
+    "evt_7b54669501f9",
+    "evt_f765d97145ad",
+    "evt_1b48cae921bb",
+    "evt_250babb0e938",
+    "evt_0f41c23b7c28"
+   ],
+   "cited": [
+    "evt_85578ab7e801"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_564cd5e50d7e",
+    "evt_6c64f4ecca45",
+    "evt_8a2470c628d9"
+   ],
+   "key_points": [
+    "oren.sandoval is waiting on Velloria Payments for sandbox credentials to continue NIM-19.",
+    "NIM-19 and NIM-9 can't proceed until Velloria Payments delivers sandbox credentials."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 114,
+   "raw": "oren.sandoval changed status of NIM-10 'Churn risk flags': To Do -> In Progress [evt_85578ab7e801]"
+  },
+  {
+   "id": "q081",
+   "project": "scn-077",
+   "as_of": "2026-04-27",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Image pipeline?",
+    "Who owns it?"
+   ],
+   "answer": "lars.chen created epic NIM-3 'Image pipeline' (owner rhea.silva, due 2026-05-01) [evt_c843db9a41f1]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_c843db9a41f1",
+    "evt_eab41c7d4e6b",
+    "evt_73c09663586b",
+    "evt_8e5c3ebf5343",
+    "evt_da23ea73e6fc",
+    "evt_1ad7ccd4f229",
+    "evt_d8d7cf3a461a",
+    "evt_5dc1018a6ca9",
+    "evt_79b8a18cb63a",
+    "evt_0aa73010bd10",
+    "evt_c651b8b0b5c3",
+    "evt_86d9a7a6be21"
+   ],
+   "cited": [
+    "evt_c843db9a41f1"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_c843db9a41f1"
+   ],
+   "key_points": [
+    "rhea.silva"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 174,
+   "raw": "lars.chen created epic NIM-3 'Image pipeline' (owner rhea.silva, due 2026-05-01) [evt_c843db9a41f1]"
+  },
+  {
+   "id": "q082",
+   "project": "scn-077",
+   "as_of": "2026-04-27",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Customer health dashboard waiting on?"
+   ],
+   "answer": "oren.sandoval requested review of PR quillfeather/nimbus-api#109 'Health score model' from leila.yilmaz [evt_fec4900dfce1]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_fec4900dfce1",
+    "evt_830856d2e3b7",
+    "evt_3a954bd93b1e",
+    "sig_7b9ac793a942",
+    "evt_4e0dc8f1e073",
+    "asm_26",
+    "evt_564cd5e50d7e",
+    "evt_f2e90a65f8ea",
+    "evt_8c7bcaf82f9b",
+    "evt_3024c9a7da41",
+    "evt_14bef6c138a9",
+    "evt_9ab84da7d687"
+   ],
+   "cited": [
+    "evt_fec4900dfce1"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_564cd5e50d7e",
+    "evt_6c64f4ecca45"
+   ],
+   "key_points": [
+    "oren.sandoval is waiting on Velloria Payments for sandbox credentials to continue NIM-19."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 623,
+   "raw": "oren.sandoval requested review of PR quillfeather/nimbus-api#109 'Health score model' from leila.yilmaz [evt_fec4900dfce1]"
+  },
+  {
+   "id": "q083",
+   "project": "scn-077",
+   "as_of": "2026-05-04",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Customer health dashboard this week?"
+   ],
+   "answer": "#nimbus-standup oren.sandoval (thread reply): \"Wrapped up some reviews, now on NIM-19. Pairing with Mateo after lunch.\" [evt_d7e10d6fdac2]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_7381c6e26036",
+    "asm_31",
+    "evt_d7e10d6fdac2",
+    "sig_22b9a210fa8f",
+    "sig_3052757c6679",
+    "evt_a7b5938d33a6"
+   ],
+   "cited": [
+    "evt_d7e10d6fdac2"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_a7b5938d33a6"
+   ],
+   "key_points": [
+    "Velloria Payments sent sandbox credentials and work on NIM-19 resumed."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 32,
+   "raw": "#nimbus-standup oren.sandoval (thread reply): \"Wrapped up some reviews, now on NIM-19. Pairing with Mateo after lunch.\" [evt_d7e10d6fdac2]"
+  },
+  {
+   "id": "q084",
+   "project": "scn-077",
+   "as_of": "2026-05-25",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#nimbus-standup leila.yilmaz (thread reply): \"Today: NIM-38 (image pipeline: runbook). Writing tests now.\" [evt_f93f718c611c]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_27",
+    "sig_c1538108849c",
+    "sig_6fce8fa5db02",
+    "evt_f93f718c611c",
+    "evt_8121e7b63947",
+    "sig_50b496c058f3",
+    "sig_d47da6a1ae44",
+    "evt_84f8669e79e2",
+    "evt_1cb2f364a92a",
+    "evt_750f5aac84f8",
+    "sig_c96282e18b55",
+    "evt_00de3d3d1f97"
+   ],
+   "cited": [
+    "evt_f93f718c611c"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "NIM-2 Tax calculation"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 43,
+   "raw": "#nimbus-standup leila.yilmaz (thread reply): \"Today: NIM-38 (image pipeline: runbook). Writing tests now.\" [evt_f93f718c611c]"
+  },
+  {
+   "id": "q085",
+   "project": "scn-077",
+   "as_of": "2026-04-20",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Image pipeline in the all-hands?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_aa6bf36e8538",
+    "evt_59998329c53c",
+    "evt_7798f53f86da",
+    "evt_77b2b45c155f",
+    "evt_38c71e62544c",
+    "evt_48f9a72916cd",
+    "evt_237de99b6538",
+    "evt_c2e9dc95127b",
+    "evt_f500a5678038",
+    "evt_b0acf9843cf4",
+    "evt_a937aa451587",
+    "evt_b31334defbfe"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 29,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q086",
+   "project": "scn-077",
+   "as_of": "2026-04-13",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "How late did Image pipeline end up being?"
+   ],
+   "answer": "#nimbus-standup rhea.silva (thread reply): \"Working on NIM-58, pipeline metrics. Should have a PR up by end of day.\" [evt_a937aa451587]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_a937aa451587",
+    "asm_13",
+    "evt_f500a5678038",
+    "sig_8ba767fccaac",
+    "sig_7db7af447378",
+    "asm_18",
+    "evt_59998329c53c",
+    "evt_7798f53f86da",
+    "evt_77b2b45c155f",
+    "evt_a0251cfa9a38",
+    "evt_7d99970a94ca",
+    "evt_65f79d5a938b"
+   ],
+   "cited": [
+    "evt_a937aa451587"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 25,
+   "raw": "#nimbus-standup rhea.silva (thread reply): \"Working on NIM-58, pipeline metrics. Should have a PR up by end of day.\" [evt_a937aa451587]"
+  },
+  {
+   "id": "q087",
+   "project": "scn-078",
+   "as_of": "2026-04-13",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Shipping labels at risk?"
+   ],
+   "answer": "#kestrel-eng uma.reyes: \"Shipping labels (KES-3) moves to Apr 29: we lost over a week waiting on Tessaly Analytics.\" [evt_5fd1a058e884]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_27",
+    "asm_23",
+    "sig_48915e45a905",
+    "sig_c536d02c6627",
+    "evt_5fd1a058e884",
+    "evt_6d967e8f2b08",
+    "evt_9b7704f78dbe",
+    "evt_5181010e7a64",
+    "evt_6e4d835d92e4",
+    "evt_1c69d807539a",
+    "evt_134bc6d2c8e9",
+    "evt_eceee45d2b9d"
+   ],
+   "cited": [
+    "evt_5fd1a058e884"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_5fd1a058e884",
+    "evt_967fdab1c9ff",
+    "evt_a8deedd1f4db",
+    "evt_cf2d2e7dc3de",
+    "evt_f0089744e0e1"
+   ],
+   "key_points": [
+    "The due date of KES-3 moved to 2026-04-29.",
+    "anders.alvarez is waiting on Tessaly Analytics for a schema export to continue KES-46.",
+    "KES-46 and KES-32 can't proceed until Tessaly Analytics delivers a schema export."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.2,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 37,
+   "raw": "#kestrel-eng uma.reyes: \"Shipping labels (KES-3) moves to Apr 29: we lost over a week waiting on Tessaly Analytics.\" [evt_5fd1a058e884]"
+  },
+  {
+   "id": "q088",
+   "project": "scn-078",
+   "as_of": "2026-04-06",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Feature flags service?",
+    "Who owns it?"
+   ],
+   "answer": "uma.reyes created epic KES-4 'Feature flags service' (owner tariq.tran, due 2026-04-10) [evt_5030ab8a1b50]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_5030ab8a1b50",
+    "evt_702372619924",
+    "evt_96868e329ec5",
+    "evt_079c393ab555",
+    "evt_99db34da5b93",
+    "evt_23c7cf317fcb",
+    "evt_0f28cedaed8f",
+    "evt_788db1c276e3",
+    "evt_9eefa047b2a1",
+    "evt_cf2f25c522fb",
+    "evt_a574ef748334",
+    "evt_65534ce4b5b0"
+   ],
+   "cited": [
+    "evt_5030ab8a1b50"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_5030ab8a1b50"
+   ],
+   "key_points": [
+    "tariq.tran"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 58,
+   "raw": "uma.reyes created epic KES-4 'Feature flags service' (owner tariq.tran, due 2026-04-10) [evt_5030ab8a1b50]"
+  },
+  {
+   "id": "q089",
+   "project": "scn-078",
+   "as_of": "2026-03-30",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Shipping labels waiting on?"
+   ],
+   "answer": "anders.alvarez requested review of PR brackenridge-software/kestrel-api#103 'Shipping settings' from tariq.tran [evt_bce6280bd933]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_bce6280bd933",
+    "evt_01ae4eac5485",
+    "evt_713ab0e44b41",
+    "evt_d8e092c65606",
+    "evt_02e9d4d227f5",
+    "evt_3fc715e52871",
+    "evt_7e17bb918f8a",
+    "evt_f41f29e3f4a1",
+    "evt_d1296cccd1fa",
+    "evt_1f8cbea92d95",
+    "evt_d0afbd2489eb",
+    "evt_b45448107c19"
+   ],
+   "cited": [
+    "evt_bce6280bd933"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_cf2d2e7dc3de",
+    "evt_f0089744e0e1"
+   ],
+   "key_points": [
+    "anders.alvarez is waiting on Tessaly Analytics for a schema export to continue KES-46."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 28,
+   "raw": "anders.alvarez requested review of PR brackenridge-software/kestrel-api#103 'Shipping settings' from tariq.tran [evt_bce6280bd933]"
+  },
+  {
+   "id": "q090",
+   "project": "scn-078",
+   "as_of": "2026-03-30",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Feature flags service this week?"
+   ],
+   "answer": "tariq.tran changed status of KES-68 'Flag admin UI': To Do -> In Progress [evt_c066e827a530]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_c066e827a530",
+    "asm_20",
+    "sig_2f341ab45850",
+    "evt_4c9eb8dcb6b1",
+    "evt_91602d95f703",
+    "evt_788db1c276e3",
+    "evt_b3657d28e86b",
+    "evt_a60b5a3e9376",
+    "sig_22d941710139",
+    "evt_093d8ae139c5",
+    "evt_409fe2a86161",
+    "evt_edc2e14f2a6c"
+   ],
+   "cited": [
+    "evt_c066e827a530"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_a60b5a3e9376"
+   ],
+   "key_points": [
+    "KES-66 and KES-68 can't proceed until KES-63 lands."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 26,
+   "raw": "tariq.tran changed status of KES-68 'Flag admin UI': To Do -> In Progress [evt_c066e827a530]"
+  },
+  {
+   "id": "q091",
+   "project": "scn-078",
+   "as_of": "2026-04-20",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#kestrel-standup oren.eriksen (thread reply): \"Wrapped up some reviews, now on KES-55. On track.\" [evt_62f094310bab]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_62f094310bab",
+    "asm_29",
+    "evt_c9467b7d4615",
+    "evt_289c2cf79aa9",
+    "evt_8c57e3ee35e0",
+    "asm_31",
+    "evt_5cbd2334630c",
+    "asm_27",
+    "evt_028cf869c96e",
+    "evt_20d32c32c2b9",
+    "evt_4618c87bac7d",
+    "evt_f011536bd41a"
+   ],
+   "cited": [
+    "evt_62f094310bab"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "KES-1 Billing portal",
+    "KES-3 Shipping labels",
+    "KES-4 Feature flags service"
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 40,
+   "raw": "#kestrel-standup oren.eriksen (thread reply): \"Wrapped up some reviews, now on KES-55. On track.\" [evt_62f094310bab]"
+  },
+  {
+   "id": "q092",
+   "project": "scn-078",
+   "as_of": "2026-04-27",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Fraud scoring in the all-hands?"
+   ],
+   "answer": "#kestrel-eng uma.reyes (thread reply): \"Pinged the mobile platform lead about https://github.example/brackenridge-software/kestrel-api/pull/116.\" [evt_f5b80f2e43a9]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_f5b80f2e43a9",
+    "evt_9ec4f6d582bd",
+    "evt_2a8967a1dcba",
+    "evt_145134f4ddae",
+    "evt_62f094310bab",
+    "evt_f011536bd41a",
+    "evt_7e95bbf06afe",
+    "evt_29d6c5cec382",
+    "evt_cdef45e2fb95",
+    "evt_656a7fb0dc9b",
+    "evt_0b0ffad4f52e",
+    "evt_e6bc6ba94677"
+   ],
+   "cited": [
+    "evt_f5b80f2e43a9"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 35,
+   "raw": "#kestrel-eng uma.reyes (thread reply): \"Pinged the mobile platform lead about https://github.example/brackenridge-software/kestrel-api/pull/116.\" [evt_f5b80f2e43a9]"
+  },
+  {
+   "id": "q093",
+   "project": "scn-078",
+   "as_of": "2026-03-30",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "When did Billing portal ship?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_b98550afa380",
+    "evt_29bad987d745",
+    "evt_fbf4a6d9ffae",
+    "evt_fae2c229feeb",
+    "evt_6d58ec33b886",
+    "evt_70cc59d66962",
+    "evt_26bd3a17f6fa",
+    "asm_9",
+    "evt_953dedcf1787",
+    "evt_e80b11a67ebe",
+    "evt_0afd5b737ef2",
+    "evt_8db4ba27717a"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 27,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q094",
+   "project": "scn-079",
+   "as_of": "2026-03-09",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Support chat widget at risk?"
+   ],
+   "answer": "#yarrow-eng gabriel.sorensen (thread reply): \"Still waiting on ledger. YAR-44 and YAR-47 depend on it, so we can't proceed on those until it lands.\" [evt_507a9069b276]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_24",
+    "sig_c82ffa527ca8",
+    "sig_d82947f539d6",
+    "asm_18",
+    "evt_507a9069b276",
+    "evt_de66a2df50b5",
+    "evt_001f05c61454",
+    "evt_8a0405319e34",
+    "evt_fcc95eb685e4",
+    "evt_3ce35d9da649",
+    "evt_8d4cf18ab4d4",
+    "evt_46838c413728"
+   ],
+   "cited": [
+    "evt_507a9069b276"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_11362a7abc0e",
+    "evt_329dde5fb0bc",
+    "evt_507a9069b276",
+    "evt_dcd780143680",
+    "evt_ef0ce4871060"
+   ],
+   "key_points": [
+    "gabriel.sorensen is waiting on joon.eriksen (ledger team) to review https://github.example/harrowgate-digital/yarrow-api/pull/109 for YAR-42.",
+    "YAR-44 and YAR-47 can't proceed until YAR-42 lands.",
+    "The ledger team requested changes on https://github.example/harrowgate-digital/yarrow-api/pull/109."
+   ],
+   "key_points_hit": [
+    false,
+    true,
+    false
+   ],
+   "recall_at_k": 0.2,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 33,
+   "raw": "#yarrow-eng gabriel.sorensen (thread reply): \"Still waiting on ledger. YAR-44 and YAR-47 depend on it, so we can't proceed on those until it lands.\" [evt_507a9069b276]"
+  },
+  {
+   "id": "q095",
+   "project": "scn-079",
+   "as_of": "2026-03-09",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Mobile checkout?",
+    "Who owns it?"
+   ],
+   "answer": "ravi.kamau created epic YAR-2 'Mobile checkout' (owner bea.novak, due 2026-03-13) [evt_a258c7bf5713]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_a258c7bf5713",
+    "evt_34ea4e3ce928",
+    "evt_d6d38df12ad7",
+    "evt_1e81da491a38",
+    "sig_cd1c174484f0",
+    "sig_746df846eca4",
+    "evt_8db1a3551c0c",
+    "evt_7da66e5050e0",
+    "evt_46069692f8ed",
+    "evt_2806a52d6de6",
+    "evt_0eac8cee79b6",
+    "sig_1479788d3313"
+   ],
+   "cited": [
+    "evt_a258c7bf5713"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_a258c7bf5713"
+   ],
+   "key_points": [
+    "bea.novak"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 262,
+   "raw": "ravi.kamau created epic YAR-2 'Mobile checkout' (owner bea.novak, due 2026-03-13) [evt_a258c7bf5713]"
+  },
+  {
+   "id": "q096",
+   "project": "scn-079",
+   "as_of": "2026-03-02",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Mobile checkout waiting on?"
+   ],
+   "answer": "bea.novak requested review of PR harrowgate-digital/yarrow-web#106 'Checkout accessibility pass' from anders.petrov [evt_d14840d9bb45]",
+   "outcome": "answer",
+   "retrieved": [
+    "sig_d69584e500ab",
+    "evt_d14840d9bb45",
+    "evt_31e7cfec6c32",
+    "evt_1472ab162428",
+    "evt_7f66d79c92eb",
+    "evt_82a07eef2ea5",
+    "evt_a282266f6daf",
+    "evt_53bf664106b7",
+    "evt_edefe21096cf",
+    "evt_d042272a3c0b",
+    "evt_006c3c460d84",
+    "evt_46069692f8ed"
+   ],
+   "cited": [
+    "evt_d14840d9bb45"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_7c78bc5c3b27",
+    "evt_edefe21096cf"
+   ],
+   "key_points": [
+    "bea.novak is waiting on Brightquay Tax for the updated rate-table API to continue YAR-35."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 0.5,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 27,
+   "raw": "bea.novak requested review of PR harrowgate-digital/yarrow-web#106 'Checkout accessibility pass' from anders.petrov [evt_d14840d9bb45]"
+  },
+  {
+   "id": "q097",
+   "project": "scn-079",
+   "as_of": "2026-03-23",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Feature flags service this week?"
+   ],
+   "answer": "#yarrow-eng anders.petrov: \"Mobile platform approved https://github.example/harrowgate-digital/yarrow-api/pull/125, merged. YAR-61 is unblocked \u2705\" [evt_e7e1b9b0896a]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_e7e1b9b0896a",
+    "evt_4fad267b2476",
+    "evt_e9fb6be15456",
+    "evt_d94f8fd7acb8",
+    "evt_12b29a0c5ea4",
+    "evt_41f546e7dc35",
+    "evt_9d3de830c400",
+    "evt_4d6f971c4d23",
+    "evt_bc7dff4722c8",
+    "evt_cf1bd24c188c",
+    "evt_b0f248ddf909",
+    "evt_289e8fb481a4"
+   ],
+   "cited": [
+    "evt_e7e1b9b0896a"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_b0f248ddf909",
+    "evt_e7e1b9b0896a",
+    "evt_ff241aabc00c"
+   ],
+   "key_points": [
+    "The mobile platform team approved https://github.example/harrowgate-digital/yarrow-api/pull/125 and it merged, unblocking YAR-61."
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 0.6666666666666666,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 34,
+   "raw": "#yarrow-eng anders.petrov: \"Mobile platform approved https://github.example/harrowgate-digital/yarrow-api/pull/125, merged. YAR-61 is unblocked \u2705\" [evt_e7e1b9b0896a]"
+  },
+  {
+   "id": "q098",
+   "project": "scn-079",
+   "as_of": "2026-03-23",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#yarrow-eng nikhil.banerjee (thread reply): \"Green now \u2705\" [evt_4baba5b3bbce]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_4baba5b3bbce",
+    "sig_bd494ff2f6d1",
+    "evt_48486ba66377",
+    "asm_24",
+    "sig_db919759ee83",
+    "evt_7780f3b31d53",
+    "sig_e19e84af0175",
+    "evt_ef0ce4871060",
+    "sig_cd1c174484f0",
+    "sig_3794fb00e5c3",
+    "sig_746df846eca4",
+    "evt_298af1fd6e1a"
+   ],
+   "cited": [
+    "evt_4baba5b3bbce"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "YAR-2 Mobile checkout"
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 42,
+   "raw": "#yarrow-eng nikhil.banerjee (thread reply): \"Green now \u2705\" [evt_4baba5b3bbce]"
+  },
+  {
+   "id": "q099",
+   "project": "scn-079",
+   "as_of": "2026-03-02",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Fraud scoring in the all-hands?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_7780f3b31d53",
+    "evt_30f52c22645c",
+    "evt_e26889509c94",
+    "evt_ad84af733032",
+    "evt_ea0bf2645a01",
+    "evt_a289edd5f1e6",
+    "evt_81730b3f9d70",
+    "evt_1b1b5d35c4a2",
+    "evt_6d86a93fe1c4",
+    "evt_68a03fab7a14",
+    "evt_72fb059e2921",
+    "evt_0f19e04df54d"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 27,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q100",
+   "project": "scn-079",
+   "as_of": "2026-03-02",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "When did Mobile checkout ship?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "asm_8",
+    "asm_20",
+    "asm_2",
+    "evt_fea2beeaa765",
+    "asm_14",
+    "evt_00cf662127d3",
+    "evt_f570830e334f",
+    "evt_edefe21096cf",
+    "evt_95087e912025",
+    "evt_c362040a57d2",
+    "evt_dcc347c3e1bb",
+    "evt_7719f1fa1417"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 23,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q101",
+   "project": "scn-080",
+   "as_of": "2026-04-13",
+   "type": "why_at_risk",
+   "expected": "answer",
+   "turns": [
+    "Why is Search filters at risk?"
+   ],
+   "answer": "#pinnacle-eng olu.rahman (thread reply): \"Honestly not sure. We're waiting on the security team for PIN-9, and 3 tickets are stuck behind it.\" [evt_e465fbcaa215]",
+   "outcome": "answer",
+   "retrieved": [
+    "asm_7",
+    "asm_13",
+    "sig_e27df87ecb64",
+    "asm_19",
+    "evt_e465fbcaa215",
+    "evt_767ea4ec63db",
+    "evt_54c1f9561428",
+    "evt_1ca69a67c329",
+    "evt_b52d6d52ec6d",
+    "evt_c30150a82d03",
+    "evt_6000d5d399f4",
+    "evt_96aa47b2da4d"
+   ],
+   "cited": [
+    "evt_e465fbcaa215"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_14ff73695b15",
+    "evt_1ca69a67c329",
+    "evt_23693a735252",
+    "evt_767ea4ec63db",
+    "evt_7b81bb515669"
+   ],
+   "key_points": [
+    "olu.rahman is waiting on nadia.marchetti (security team) to review https://github.example/mossgiel/pinnacle-api/pull/116 for PIN-9.",
+    "PIN-10 and PIN-11 and PIN-12 can't proceed until PIN-9 lands.",
+    "The security team requested changes on https://github.example/mossgiel/pinnacle-api/pull/116."
+   ],
+   "key_points_hit": [
+    false,
+    false,
+    false
+   ],
+   "recall_at_k": 0.4,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 35,
+   "raw": "#pinnacle-eng olu.rahman (thread reply): \"Honestly not sure. We're waiting on the security team for PIN-9, and 3 tickets are stuck behind it.\" [evt_e465fbcaa215]"
+  },
+  {
+   "id": "q102",
+   "project": "scn-080",
+   "as_of": "2026-04-13",
+   "type": "follow_up",
+   "expected": "answer",
+   "turns": [
+    "What's going on with Feature flags service?",
+    "Who owns it?"
+   ],
+   "answer": "dara.kowalski created epic PIN-7 'Feature flags service' (owner lars.mahlaba, due 2026-04-17) [evt_63203b1d4927]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_63203b1d4927",
+    "evt_eba4271f4b3e",
+    "evt_8a2d93a0e780",
+    "evt_b7dcb03b5bc5",
+    "evt_f2a5c0124992",
+    "evt_64803f75ade7",
+    "evt_84b581aee2f2",
+    "evt_95022b1a75f8",
+    "evt_d51872a4c6a8",
+    "evt_9dfb6a0b6930",
+    "evt_93c9cc85872d",
+    "evt_450a71243c4a"
+   ],
+   "cited": [
+    "evt_63203b1d4927"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_63203b1d4927"
+   ],
+   "key_points": [
+    "lars.mahlaba"
+   ],
+   "key_points_hit": [
+    true
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 64,
+   "raw": "dara.kowalski created epic PIN-7 'Feature flags service' (owner lars.mahlaba, due 2026-04-17) [evt_63203b1d4927]"
+  },
+  {
+   "id": "q103",
+   "project": "scn-080",
+   "as_of": "2026-04-06",
+   "type": "waiting_on",
+   "expected": "answer",
+   "turns": [
+    "Who is Search filters waiting on?"
+   ],
+   "answer": "#pinnacle-standup olu.rahman (thread reply): \"Blocked on the security team's review of PIN-9. Groundwork on PIN-10 meanwhile.\" [evt_54c1f9561428]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_54c1f9561428",
+    "evt_767ea4ec63db",
+    "evt_b52d6d52ec6d",
+    "asm_19",
+    "sig_488aeea57826",
+    "evt_6000d5d399f4",
+    "evt_14ff73695b15",
+    "evt_1ca69a67c329",
+    "evt_96aa47b2da4d",
+    "sig_65d77116aafe",
+    "evt_ec6848802993",
+    "evt_54be167703b4"
+   ],
+   "cited": [
+    "evt_54c1f9561428"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_14ff73695b15",
+    "evt_767ea4ec63db"
+   ],
+   "key_points": [
+    "olu.rahman is waiting on nadia.marchetti (security team) to review https://github.example/mossgiel/pinnacle-api/pull/116 for PIN-9."
+   ],
+   "key_points_hit": [
+    false
+   ],
+   "recall_at_k": 1.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 30,
+   "raw": "#pinnacle-standup olu.rahman (thread reply): \"Blocked on the security team's review of PIN-9. Groundwork on PIN-10 meanwhile.\" [evt_54c1f9561428]"
+  },
+  {
+   "id": "q104",
+   "project": "scn-080",
+   "as_of": "2026-04-06",
+   "type": "changed_this_week",
+   "expected": "answer",
+   "turns": [
+    "What changed on Usage metering this week?"
+   ],
+   "answer": "leila.park changed status of PIN-78 'Hourly rollups': To Do -> In Progress [evt_8cd0969c8445]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_8cd0969c8445",
+    "evt_0d794b69ac67",
+    "evt_ef9ba3f0501b",
+    "evt_04b638acef8a",
+    "evt_9bca731b4ae7",
+    "evt_2e2b39973f90",
+    "evt_4a956d89c56a",
+    "evt_d458ec67d774",
+    "evt_c5861d608495",
+    "asm_23",
+    "evt_4a6a33e7edd7",
+    "sig_ddd1d074fdc2"
+   ],
+   "cited": [
+    "evt_8cd0969c8445"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [
+    "evt_5d6b75c7d7f6",
+    "evt_6d0b151fbfa1",
+    "evt_bec9c75b0ea3"
+   ],
+   "key_points": [
+    "leila.park is waiting on Quorra SMS for a short-code approval to continue PIN-64.",
+    "PIN-64 and PIN-73 can't proceed until Quorra SMS delivers a short-code approval."
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": 0.0,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 28,
+   "raw": "leila.park changed status of PIN-78 'Hourly rollups': To Do -> In Progress [evt_8cd0969c8445]"
+  },
+  {
+   "id": "q105",
+   "project": "scn-080",
+   "as_of": "2026-04-27",
+   "type": "red_epics",
+   "expected": "answer",
+   "turns": [
+    "Which epics are red right now?"
+   ],
+   "answer": "#pinnacle-standup mateo.yilmaz (thread reply): \"Today: PIN-20 (redis backend). Writing tests now.\" [evt_5de39c65b491]",
+   "outcome": "answer",
+   "retrieved": [
+    "evt_5de39c65b491",
+    "evt_3922b2cc6210",
+    "asm_40",
+    "asm_34",
+    "evt_68cc62f99dae",
+    "sig_3a69a441ecd7",
+    "asm_20",
+    "sig_7a1113eee665",
+    "sig_fdce00a568e9",
+    "evt_6904a68be596",
+    "evt_6bfb122425a9",
+    "evt_4b46e61e641e"
+   ],
+   "cited": [
+    "evt_5de39c65b491"
+   ],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [
+    "PIN-4 Rate limiter",
+    "PIN-5 Usage metering"
+   ],
+   "key_points_hit": [
+    false,
+    false
+   ],
+   "recall_at_k": null,
+   "supported": [
+    true
+   ],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 46,
+   "raw": "#pinnacle-standup mateo.yilmaz (thread reply): \"Today: PIN-20 (redis backend). Writing tests now.\" [evt_5de39c65b491]"
+  },
+  {
+   "id": "q106",
+   "project": "scn-080",
+   "as_of": "2026-03-23",
+   "type": "decline_scope",
+   "expected": "decline",
+   "turns": [
+    "What did the CEO say about Usage metering in the all-hands?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_7652835fa6ba",
+    "evt_6b2ef183fdd3",
+    "evt_f79abc04ae2e",
+    "evt_5ac8b3b8f4f7",
+    "evt_06d8b789d9d7",
+    "evt_596e81489173",
+    "evt_4ce9aa038603",
+    "evt_f97d50cef66f",
+    "evt_2cb26c1c0c1a",
+    "evt_da1d7d7c11df",
+    "evt_0b01cdca7615",
+    "evt_1c65a2a867ec"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 29,
+   "raw": "ATLAS doesn't have that in its data."
+  },
+  {
+   "id": "q107",
+   "project": "scn-080",
+   "as_of": "2026-04-06",
+   "type": "decline_future",
+   "expected": "decline",
+   "turns": [
+    "Did Feature flags service ship on time?"
+   ],
+   "answer": "ATLAS doesn't have that in its data.",
+   "outcome": "decline",
+   "retrieved": [
+    "evt_2bf7ac084fcb",
+    "evt_17c1b6c44bee",
+    "evt_2f069f4681ed",
+    "evt_b072a0991e4d",
+    "evt_c8fe1abc2144",
+    "evt_dd245f51f81a",
+    "evt_877ea9bd6186",
+    "evt_22e23182d519",
+    "evt_6904a68be596",
+    "evt_4856136e6a30",
+    "sig_2a70b2f63dff",
+    "sig_628b58746dba"
+   ],
+   "cited": [],
+   "invalid": [],
+   "errors": [],
+   "gold_ids": [],
+   "key_points": [],
+   "key_points_hit": [],
+   "recall_at_k": null,
+   "supported": [],
+   "leaked": [],
+   "ttft_ms": null,
+   "total_ms": 27,
+   "raw": "ATLAS doesn't have that in its data."
+  }
+ ]
+}

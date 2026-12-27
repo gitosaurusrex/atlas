@@ -11,6 +11,7 @@ The model file is downloaded from the Hugging Face Hub on first use and cached b
 import logging
 import time
 from dataclasses import dataclass
+from collections.abc import Iterable, Iterator
 from typing import Any
 
 from pewa.config import Settings, get_settings
@@ -57,9 +58,13 @@ class LocalModel:
             except ImportError as exc:  # pragma: no cover - depends on the install
                 raise RuntimeError("The local backend needs llama-cpp-python: `uv sync --group local`.") from exc
             started = time.monotonic()
-            self._llama = Llama.from_pretrained(
-                repo_id=self.cfg.pewa_local_model_repo,
-                filename=self.cfg.pewa_local_model_file,
+            # hf_hub_download (not Llama.from_pretrained, which lists the repo first) so a cached
+            # file loads with no network, including with HF_HUB_OFFLINE=1.
+            from huggingface_hub import hf_hub_download
+
+            path = hf_hub_download(self.cfg.pewa_local_model_repo, self.cfg.pewa_local_model_file)
+            self._llama = Llama(
+                model_path=path,
                 n_ctx=self.cfg.pewa_local_n_ctx,
                 n_threads=self.cfg.pewa_local_n_threads,
                 verbose=False,
@@ -68,10 +73,9 @@ class LocalModel:
             log.info("loaded %s in %d ms", self.name, self.load_ms)
         return self._llama
 
-    def chat(self, system: str, messages: list[dict[str, Any]], *, max_tokens: int, temperature: float,
-             schema: dict[str, Any] | None = None) -> tuple[str, Timing]:
-        """Generate a reply. With `schema`, decoding is constrained to JSON matching it (llama.cpp grammar)."""
-        llama = self.llama
+    def stream(self, system: str, messages: list[dict[str, Any]], *, max_tokens: int, temperature: float,
+               schema: dict[str, Any] | None = None) -> Iterator[str]:
+        """Yield the reply in pieces as llama.cpp produces them. With `schema`, output is JSON matching it."""
         request: dict[str, Any] = {
             "messages": [{"role": "system", "content": system}, *messages],
             "max_tokens": max_tokens,
@@ -80,24 +84,33 @@ class LocalModel:
         }
         if schema is not None:
             request["response_format"] = {"type": "json_object", "schema": schema}
+        for chunk in self.llama.create_chat_completion(**request):
+            delta = chunk["choices"][0].get("delta", {}).get("content")
+            if delta:
+                yield delta
+
+    def timed(self, pieces: Iterable[str], started: float, first: float | None, done: float,
+              text: str) -> Timing:
+        llama = self.llama
+        out_tokens = len(llama.tokenize(text.encode(), add_bos=False, special=False)) if text else 0
+        prompt_tokens = max(int(getattr(llama, "n_tokens", 0)) - out_tokens, 0)
+        return Timing(prompt_tokens=prompt_tokens, output_tokens=out_tokens,
+                      ttft_ms=int(((first or done) - started) * 1000), total_ms=int((done - started) * 1000))
+
+    def chat(self, system: str, messages: list[dict[str, Any]], *, max_tokens: int, temperature: float,
+             schema: dict[str, Any] | None = None) -> tuple[str, Timing]:
+        """Generate a reply. With `schema`, decoding is constrained to JSON matching it (llama.cpp grammar)."""
+        self.llama  # load before the clock starts
         started = time.monotonic()
         first: float | None = None
         parts: list[str] = []
-        chunks = 0
-        for chunk in llama.create_chat_completion(**request):
-            delta = chunk["choices"][0].get("delta", {}).get("content")
-            if delta:
-                if first is None:
-                    first = time.monotonic()
-                parts.append(delta)
-                chunks += 1
+        for delta in self.stream(system, messages, max_tokens=max_tokens, temperature=temperature, schema=schema):
+            if first is None:
+                first = time.monotonic()
+            parts.append(delta)
         done = time.monotonic()
         text = "".join(parts)
-        out_tokens = len(llama.tokenize(text.encode(), add_bos=False, special=False)) if text else 0
-        prompt_tokens = max(int(getattr(llama, "n_tokens", 0)) - out_tokens, 0)
-        timing = Timing(prompt_tokens=prompt_tokens, output_tokens=out_tokens,
-                        ttft_ms=int(((first or done) - started) * 1000), total_ms=int((done - started) * 1000))
-        return text, timing
+        return text, self.timed(parts, started, first, done, text)
 
 
 _MODELS: dict[tuple[str, str, int, int], LocalModel] = {}

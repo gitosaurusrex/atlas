@@ -9,3 +9,8 @@ backtest_reports/
 
 # Generated scenario projects (regenerate with `pewa scenarios make`)
 data/fixtures/scn-*/
+
+# Ask ATLAS chat: prepared databases, indexes and eval reports (regenerate with pewa chat-*)
+chat_data/
+chat_index/
+chat_eval_reports/

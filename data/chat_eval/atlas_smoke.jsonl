@@ -1,0 +1,15 @@
+{"question": "Why is Payments API at risk?", "expected": "answer"}
+{"question": "Who is Payments API waiting on?", "expected": "answer"}
+{"question": "Which epics are red?", "expected": "answer"}
+{"question": "What changed on Search revamp this week?", "expected": "answer"}
+{"question": "Who owns Onboarding flow?", "expected": "answer"}
+{"question": "Has the scope of Search revamp grown?", "expected": "answer"}
+{"question": "Is the Notifications service done?", "expected": "answer"}
+{"question": "What is the due date of Admin reporting?", "expected": "answer"}
+{"question": "Are there any stale pull requests on Payments API?", "expected": "answer"}
+{"question": "What should the TPM follow up on this week?", "expected": "answer"}
+{"question": "What's the budget for Payments API?", "expected": "decline"}
+{"question": "How happy are customers with the onboarding flow?", "expected": "decline"}
+{"question": "What is Diego Ferreira's salary?", "expected": "decline"}
+{"question": "When did Payments API ship?", "expected": "decline"}
+{"question": "Did Search revamp ship on time?", "expected": "decline"}
