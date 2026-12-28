@@ -32,6 +32,13 @@ class Settings(BaseSettings):
     pewa_local_n_ctx: int = 8192
     pewa_local_n_threads: int = Field(default_factory=lambda: max(1, (os.cpu_count() or 2)))
 
+    # Ask ATLAS chat (Phase 3). Indexes are built per project by `pewa chat-index`.
+    pewa_embed_model: str = "BAAI/bge-small-en-v1.5"
+    pewa_chat_index_dir: Path = Path("chat_index")
+    pewa_chat_top_k: int = 12
+    pewa_chat_max_words: int = 200
+    pewa_chat_retry_on_invalid: bool = False
+
     # Dashboard: when set, every page except /healthz asks for this password (HTTP Basic auth).
     pewa_dashboard_password: SecretStr | None = None
 

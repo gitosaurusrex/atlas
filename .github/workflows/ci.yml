@@ -29,3 +29,20 @@ jobs:
       # Connector tests mock all HTTP, so CI never reaches Jira, GitHub, Slack or Anthropic.
       - name: Tests
         run: uv run pytest
+
+  chat:
+    # Ask ATLAS chat tests with the optional `chat` group (CPU-only torch). No secrets, no model
+    # download: a hashing embedder and the dry-run responder stand in for the real models.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install with the chat group
+        run: uv sync --frozen --group chat
+      - name: Tests
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: uv run pytest

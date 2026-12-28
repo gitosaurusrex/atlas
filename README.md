@@ -311,7 +311,7 @@ judgment calls are in [DECISIONS.md](DECISIONS.md) from #68 on.
 |---|---|---|
 | 1 | Scenario generator, ground-truth labels, splits | ✅ built (label hand review pending) |
 | 2 | Local model (llama.cpp) and assessment baseline | ✅ built (Qwen3.5-2B, zero-shot baseline) |
-| 3 | Chat with the base model | ○ |
+| 3 | Chat with the base model | ✅ built (zero-shot chat baseline; eval questions pending review) |
 | 4 | Fine-tuning with Unsloth | ○ |
 | 5 | Hugging Face Space | ○ |
 
@@ -357,6 +357,32 @@ uv run pewa scenarios backtest --split test --llm local   # about 2.5 hours on 4
 ```
 
 On 4 CPUs an epic takes about 22 seconds (a 2,300-token prompt, then about 9 tokens per second).
+
+### Chat
+
+`pewa ask` answers questions about a project as of a date, with the same no-hindsight snapshot as
+the assessments. It searches ATLAS's own records (events, weekly signals and stored assessments),
+adds a status card of every epic, and has the local model write a short answer in which every
+paragraph cites an evidence id such as `[evt_1a2b3c4d5e6f]` or `[status]`. Answers that fail the
+checks (missing or unknown citations, too long) become a list of the most relevant events instead;
+questions about things ATLAS doesn't track, or about what happens after the date, get a one-line
+decline. Chat never calls Claude. DECISIONS #89 on record how it works and its baseline.
+
+```bash
+uv sync --group local --group chat              # adds LangChain, LangGraph, sentence-transformers, CPU torch
+uv run pewa chat-prepare --project atlas        # ingest + weekly offline-responder runs into chat_data/atlas.db
+uv run pewa chat-index --project atlas --db chat_data/atlas.db
+uv run pewa ask "Why is Payments API at risk?" --project atlas --db chat_data/atlas.db --as-of 2026-02-13
+uv run pewa ask "Who is it waiting on?" --project atlas --db chat_data/atlas.db --as-of 2026-02-13 --llm dry-run --evidence
+uv run pewa chat-eval --llm local --label "base model"   # 107 questions over test and test_new projects
+uv run python scripts/chat_smoke.py --llm local          # Atlas week-6 acceptance check (15 questions)
+```
+
+The first run downloads the BGE-small embedding model (130 MB) and, for `chat-eval`, a small NLI
+model that checks whether cited evidence supports each sentence. On 4 CPUs an answer takes about
+10 seconds. The evaluation questions in `data/chat_eval/questions.jsonl` are drafted from the
+simulator's facts by `scripts/make_chat_eval.py` and are meant to be reviewed by hand;
+`data/chat_eval/rubric.md` is the grading rubric. Baseline reports are in `data/baselines/phase3/`.
 
 ## Development
 

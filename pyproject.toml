@@ -31,6 +31,24 @@ local = [
     "huggingface-hub>=1.0",
     "llama-cpp-python>=0.3.38",
 ]
+# Ask ATLAS chat (Phase 3): retrieval, LangGraph pipeline, embeddings. CPU-only torch.
+chat = [
+    "langchain-core>=1.9.7",
+    "langchain-huggingface>=1.3.0",
+    "langgraph>=1.3.6",
+    "numpy>=2",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
