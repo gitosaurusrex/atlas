@@ -143,6 +143,65 @@ RATIONALE: dict[tuple[str, str], list[str]] = {
         "threatens {due}.",
     ],
 }
+# Used only when no story template fits, because the event that revealed a story fact (the reviewing team,
+# the interrupt tickets, the date it started) is outside the packet. These state only what any packet shows.
+FALLBACK: dict[tuple[str, str], str] = {
+    ("blocked_review", "amber"): "{title} is waiting on another team's review, and dependent work is stalled behind "
+                                 "it. With {days_left} business days left, the {due} date is at risk.",
+    ("blocked_review", "red"): "{title} is held up waiting on another team's review, and only {days_left} business "
+                               "days remain before {due}. The date is unlikely to hold without intervention.",
+    ("scope_growth", "amber"): "Scope was added to {title} after work started. With {days_left} business days left, "
+                               "the {due} date is at risk unless scope is cut or the date moves.",
+    ("scope_growth", "red"): "Scope was added to {title} after work started, and {open_points} points are still open "
+                             "with {days_left} business days left. {due} is unlikely to hold.",
+    ("due_date_churn", "amber"): "{title} is running behind its plan, with {open_points} points open and {days_left} "
+                                 "business days before {due}. The date is at risk.",
+    ("due_date_churn", "red"): "{title} is running behind its plan, with {open_points} points open and only "
+                               "{days_left} business days before {due}. The date is unlikely to hold.",
+    ("owner_overload", "amber"): "{owner} owns {title} but is also carrying interrupt work, and progress on the epic "
+                                 "is slowing. That's a real risk to {due}.",
+    ("owner_overload", "red"): "{owner} is still split between interrupt work and {title}, with only {days_left} "
+                               "business days left. The {due} date is unlikely to hold.",
+    ("vendor_dependency", "amber"): "{title} is waiting on an outside vendor before the work can proceed. The {due} "
+                                    "date is at risk if the delivery doesn't arrive this week.",
+    ("vendor_dependency", "red"): "{title} is still waiting on an outside vendor, and only {days_left} business days "
+                                  "remain before {due}. The date is unlikely to hold.",
+}
+# Tried in order when the story's push reason doesn't fit what the packet shows.
+PUSH_REASON_FALLBACK = {
+    "blocked_review": ["The {team} team's review of {ticket} held it up.", "It has been waiting on another team's review."],
+    "scope_growth": ["Scope was added after work started."],
+    "due_date_churn": ["{ticket} took longer than planned.", "More time was needed for {thing}.",
+                       "The work has taken longer than planned."],
+    "owner_overload": ["{owner} has been covering interrupt work."],
+    "vendor_dependency": ["Work waited on {vendor} for {need}.", "It has been waiting on an outside vendor."],
+}
+# Story templates that don't need the start date, for when the event that revealed it is outside the packet.
+NO_SINCE: dict[tuple[str, str], list[str]] = {
+    ("blocked_review", "amber"): ["{ticket} is waiting on the {team} team's review, and dependent work is stalled "
+                                  "behind it. With {days_left} business days left, the {due} date is at risk."],
+    ("blocked_review", "red"): ["The {team} team's review of {ticket} is holding up {title}, and only {days_left} "
+                                "business days remain before {due}. The date is unlikely to hold without intervention."],
+    ("late_scare", "amber"): ["{ticket} is waiting on the {team} team's review. It's the one blocker so far; if it "
+                              "lands this week the {due} date should still hold."],
+    ("vendor_dependency", "amber"): ["{ticket} is waiting on {vendor} for {need}, and the work can't proceed until it "
+                                     "arrives. That's a real risk to the {due} date."],
+    ("vendor_dependency", "red"): ["{ticket} is still waiting on {vendor} for {need}, and only {days_left} business "
+                                   "days remain before {due}. The date is unlikely to hold."],
+}
+RISK_NO_SINCE = {
+    "blocked_review": "{ticket} is waiting on the {team} team's review",
+    "late_scare": "{ticket} is waiting on the {team} team's review",
+    "vendor_dependency": "{ticket} is waiting on {vendor} for {need}",
+}
+RISK_FALLBACK = {
+    "blocked_review": "Work is waiting on another team's review",
+    "late_scare": "Work is waiting on another team's review",
+    "scope_growth": "Scope was added after work started",
+    "due_date_churn": "Work is taking longer than planned",
+    "owner_overload": "{owner} is splitting time between interrupts and the epic",
+    "vendor_dependency": "Work is waiting on an outside vendor",
+}
 PUSHED = [
     "The due date has already moved from {orig_due} to {due}. {reason}",
     "{title} was re-planned from {orig_due} to {due}. {reason}",
@@ -290,13 +349,55 @@ def _values(truth: dict[str, Any], packet: assess.EpicPacket, as_of: datetime) -
     if epic.original_due_date and epic.original_due_date != epic.due_date:
         values["orig_due"] = epic.original_due_date
     if onset and onset <= as_of:
-        values["since"] = f"{onset:%b %d}"
-        default_known = onset
-        for name, value in truth.get("vars", {}).items():
-            known = _parse(truth.get("var_times", {}).get(name)) or default_known
-            if known <= as_of:
+        # A story fact is stated only once it is known, and only if the event that revealed it is in
+        # the packet (when such an event exists): a label must not claim what its citations can't show.
+        evidence_at: dict[datetime, set[str]] = {}
+        for e in truth.get("evidence", []):
+            evidence_at.setdefault(datetime.fromisoformat(e["at"]), set()).add(e["id"])
+
+        def visible(known: datetime) -> bool:
+            ids = evidence_at.get(known)
+            return not ids or bool(ids & packet.evidence_ids)
+
+        if visible(onset):
+            values["since"] = f"{onset:%b %d}"
+        text = "\n".join(e.summary for e in packet.evidence).lower()
+        known_vars = {name: value for name, value in truth.get("vars", {}).items()
+                      if (_parse(truth.get("var_times", {}).get(name)) or onset) <= as_of}
+        for suffix in ("", "_all"):  # scope_growth: the count and share follow the ticket list they describe
+            if f"added{suffix}" in known_vars and not _shown(known_vars[f"added{suffix}"], text):
+                for name in ("added", "count", "pct", "baseline"):
+                    known_vars.pop(f"{name}{suffix}", None)
+        for name, value in known_vars.items():
+            if name in NUMERIC_VARS or _shown(value, text):
                 values[name] = value
+            elif name in PARTIAL_VARS and (shown := [i for i in _items(value) if _shown(i, text)]):
+                values[name] = ", ".join(shown) if name == "interrupts" else " and ".join(shown)
+        for name in ("added", "count", "pct"):  # a later batch of added tickets is known and shown
+            if f"{name}_all" in values:
+                values[name] = values.pop(f"{name}_all")
     return values
+
+
+NUMERIC_VARS = {"count", "pct", "baseline", "count_all", "pct_all"}
+
+
+# Lists that still read correctly when only the items the packet shows are kept ("including ...", "... wait on it").
+PARTIAL_VARS = {"interrupts", "deps"}
+
+
+def _items(value: str) -> list[str]:
+    return [i.strip() for i in re.split(r",| and ", value) if i.strip()]
+
+
+def _shown(value: str, text: str) -> bool:
+    """Whether the packet's evidence text shows a story fact: each listed item (ticket keys, a team, a PR)."""
+    for item in _items(value):
+        item = item.lower()
+        repo, _, number = item.partition("#")
+        if item not in text and not (number and f"{repo}/pull/{number}" in text):
+            return False
+    return True
 
 
 def _rng(project: str, epic_key: str, as_of: datetime) -> random.Random:
@@ -366,16 +467,21 @@ def build_output(truth: dict[str, Any], packet: assess.EpicPacket, rating: str, 
         rationale = (f"{values['title']} has reached its {values['due']} due date with {values['open_points']} "
                      "points still open, so the date has effectively slipped.")
     elif rating == "red" and pushed:
-        reason = _pick(rng, [PUSH_REASON[story]], values) or ""
-        rationale = _pick(rng, PUSHED, {**values, "reason": reason})
+        reason = _pick(rng, [PUSH_REASON[story]], values) or next(
+            (t.format(**values) for t in PUSH_REASON_FALLBACK.get(story, []) if _fits(t, values)), "")
+        rationale = (_pick(rng, PUSHED, {**values, "reason": reason}) or "").strip()
     rationale = rationale or _pick(rng, RATIONALE.get((story, rating), []), values) \
-        or _pick(rng, RATIONALE.get((story, "amber"), []), values)
+        or _pick(rng, RATIONALE.get((story, "amber"), []), values) \
+        or _pick(rng, NO_SINCE.get((story, rating), []), values) \
+        or _pick(rng, NO_SINCE.get((story, "amber"), []), values) \
+        or _pick(rng, [FALLBACK[(story, rating)]] if (story, rating) in FALLBACK else [], values)
     if not rationale:
         problems.append(f"no {rating} template fits the facts known at this step")
         rationale = ""
 
     risks = []
-    summary = _pick(rng, RISK.get(story, []), values)
+    summary = _pick(rng, RISK.get(story, []), values) or _pick(rng, [RISK_NO_SINCE.get(story, "")], values) \
+        or _pick(rng, [RISK_FALLBACK.get(story, "")], values) or None
     if summary and cited:
         risks.append({"summary": summary, "evidence_ids": cited[:3]})
     pushes = [s for s in packet.signals if s.type == "due_date_pushed"]

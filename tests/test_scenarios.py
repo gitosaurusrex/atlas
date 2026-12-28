@@ -1,6 +1,7 @@
 """Scenario generator, labels and splits (Ask ATLAS §6, §15)."""
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -203,6 +204,32 @@ def test_label_text_never_names_later_facts(scn: Session, every_story, truth):
     for l in label_project(scn, name, base / name, epic=t["epic_key"]):
         if l.output and l.as_of < added_at:
             assert first_added not in json.dumps(l.output)
+
+
+def test_label_text_names_only_tickets_the_packet_shows(scn: Session, every_story):
+    """Story facts (tickets, teams, PRs) appear in a label only when the packet's evidence shows them."""
+    base, name = every_story
+    checked = 0
+    for l in label_project(scn, name, base / name):
+        if not l.output or l.rating == "green":
+            continue
+        shown = "\n".join(e.summary for e in l.packet.evidence)
+        text = l.output["rationale"] + " " + " ".join(r["summary"] for r in l.output["key_risks"])
+        for key in set(re.findall(r"\b[A-Z]{2,4}-\d+\b", text)) - {l.epic_key}:
+            assert key in shown, f"{l.epic_key} {l.as_of:%Y-%m-%d} names {key}, which its packet doesn't show"
+            checked += 1
+    assert checked
+
+
+def test_scope_count_includes_a_late_add_once_known(tmp_path):
+    """Seed 37's Search filters adds 4 tickets, then a fifth as a late add; red labels count all 5."""
+    write_project(generate(37, manifest_entry(37)["stories"], "train"), tmp_path / "scn-037")
+    engine = make_engine(tmp_path / "s.db")
+    with session_scope(engine) as s:
+        ingest_fixture(s, "scn-037", tmp_path)
+        labels = label_project(s, "scn-037", tmp_path / "scn-037", epic="MER-2")
+    late = [l for l in labels if l.as_of == utc(2026, 2, 2, 23, 59, 59, 999999)][0]
+    assert "MER-89" in late.output["rationale"] and "5 tickets" in late.output["key_risks"][0]["summary"]
 
 
 def test_labels_use_the_local_evidence_cap(scn: Session, every_story):
