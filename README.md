@@ -311,7 +311,7 @@ judgment calls are in [DECISIONS.md](DECISIONS.md) from #68 on.
 |---|---|---|
 | 1 | Scenario generator, ground-truth labels, splits | ✅ built (label hand review pending) |
 | 2 | Local model (llama.cpp) and assessment baseline | ✅ built (Qwen3.5-2B, zero-shot baseline) |
-| 3 | Chat with the base model | ✅ built (zero-shot chat baseline; 30-answer hand grade pending) |
+| 3 | Chat with the base model | ✅ built (zero-shot chat baseline, 30 answers hand graded) |
 | 4 | Fine-tuning with Unsloth | ○ |
 | 5 | Hugging Face Space | ○ |
 
