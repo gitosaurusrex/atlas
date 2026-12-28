@@ -564,3 +564,6 @@ seeded from `project-early-warning-agent` with its full history, and Ask ATLAS i
      either stream into a hidden buffer or show a "checking" state; that choice is for Phase 5.
      Anonymous Hub downloads warned about rate limits during these runs; the Space should cache
      models in its image.
+102. **The chat evaluation set is fixed as drafted.** The person reviewed all 107 questions on
+     28 Dec 2026 and made no changes, so #97's draft is now the Phase 3 evaluation set and Phase 4
+     reports against the same questions. The 30-answer hand grade from the spec is still open.
