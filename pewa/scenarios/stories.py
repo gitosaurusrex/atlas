@@ -503,6 +503,10 @@ def scope_growth(b: Builder, ctx: EpicCtx) -> Truth:
     truth.vars.update(added=names, count=str(len(added)), baseline=str(n0),
                       pct=str(round(100 * len(added) / n0)))
     truth.var_times.update(added=m_added.when, count=m_added.when, baseline=m_added.when, pct=m_added.when)
+    if later:  # once the late add is known, labels count every added ticket
+        truth.vars.update(added_all=", ".join(f"{{t:{s}}}" for s in extra), count_all=str(len(extra)),
+                          pct_all=str(round(100 * len(extra) / n0)))
+        truth.var_times.update(added_all=m_late.when, count_all=m_late.when, pct_all=m_late.when)
     truth.facts += [
         Fact("added", f"Product review added scope to {{t:{ctx.slug}}}: {names} ({len(added)} tickets on top of {n0}).",
              m_added.when, [thread[0].h, m_added.h] + [b.tickets[s].h for s in added]),
