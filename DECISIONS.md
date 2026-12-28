@@ -560,7 +560,7 @@ seeded from `project-early-warning-agent` with its full history, and Ask ATLAS i
     times: it said 8 were supported against 17 by hand. It misses paraphrases and almost every
     `[status]` citation (the premise is the whole card), and it passed 3 sentences that weren't
     supported. Treat the NLI number as a lower bound that moves in the right direction, not as a
-    hallucination rate. The 30-answer hand grade in the spec is still to do.
+    hallucination rate. The 30-answer hand grade is #103.
 99. **Zero-shot chat baseline** (107 questions, one run each, 4 vCPU, no GPU):
 
     | metric | offline responder | Qwen3.5-2B |
@@ -594,3 +594,22 @@ seeded from `project-early-warning-agent` with its full history, and Ask ATLAS i
      either stream into a hidden buffer or show a "checking" state; that choice is for Phase 5.
      Anonymous Hub downloads warned about rate limits during these runs; the Space should cache
      models in its image.
+102. **The chat evaluation set is fixed as drafted.** The person reviewed all 107 questions on
+     28 Dec 2026 and made no changes, so #97's draft is now the Phase 3 evaluation set and Phase 4
+     reports against the same questions.
+103. **Hand grade of 30 answers: 63% key-point recall, 40% of cited sentences fully supported.**
+     Graded by Claude, not the person, at the person's request on 28 Dec 2026, against
+     `rubric.md`. The 30 answers are a random sample (seed 28) of the final zero-shot run, each read
+     next to the documents it cites and its status card. Details are in
+     `data/baselines/phase3/hand-grade.md`. Key-point recall by hand is 63% (38/60), against 57%
+     from the fuzzy match on the same sample, so the automated number is a little low. Of 50 cited
+     sentences, 20 are supported, 13 partly and 17 unsupported. Ten of the unsupported come from one
+     fabricated answer (q089, ten "waiting on" lines all citing the status card); without it, 50%
+     are supported. The NLI judge agreed with the hand grade on 68% (34/50); 7 of its 10
+     "supported" calls were right, and it missed 13 of the 20 supported sentences, which confirms
+     #98. Overall: 10 Good, 15 Acceptable, 5 Poor, with no time leaks and no false declines. The
+     commonest fault is `[status]` cited for a fact the card doesn't hold (who a team is waiting
+     on, PRs). A check that a `[status]` sentence names something on the card would catch q089,
+     q055 and q048; it's left for Phase 4, along with the training targets in #99. The other faults
+     are an invented cause or status change next to a correct fact, and the right team with no
+     reviewer, PR or ticket.
